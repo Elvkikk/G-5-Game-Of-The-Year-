@@ -1,0 +1,26 @@
+{
+  "name": "g-5-game-of-the-year-",
+  "version": "1.0.0",
+  "description": "A simple javascript game powered by typescript framework and scss along with vite",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Elvkikk/G-5-Game-Of-The-Year-/issues"
+  },
+  "homepage": "https://github.com/Elvkikk/G-5-Game-Of-The-Year-#readme",
+  "devDependencies": {
+    "sass": "^1.87.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.4.2"
+  }
+}
