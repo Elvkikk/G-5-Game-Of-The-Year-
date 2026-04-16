@@ -1,0 +1,95 @@
+.bodyLoginVggiew {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url('./img/Solid-Red-Dice-set-of-2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.mainContainer {
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.loginOrRegisterGreetingDiv {
+  display: flex;
+  align-items: center;
+  margin-right: 40px;
+}
+
+.loginOrRegisterContainerBefore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loginDivBefore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.registerDivBefore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.loginButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.registerButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #28A745;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.loginDivAfter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &:hover {
+    cursor: zoom-in; /* Change cursor to zoom-in on hover */
+    transform: scale(1.05); /* Slightly enlarge the element on hover */
+    transition: transform 0.3s ease; /* Smooth transition for the scaling effect */
+  }
+}
+
+.registerDivAfter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &:hover {
+    cursor: zoom-in; /* Change cursor to zoom-in on hover */
+    transform: scale(1.05); /* Slightly enlarge the element on hover */
+    transition: transform 0.3s ease; /* Smooth transition for the scaling effect */
+  }
+}
