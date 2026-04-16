@@ -1,6 +1,9 @@
 # Group-5-Game-Of-The-Year-
 A simple javascript game powered by typescript framework and scss along with vite 
 
+<img width="3044" height="3964" alt="image" src="https://github.com/user-attachments/assets/0e70ac1b-aaa4-419d-9c53-76bfa1d5ad56" />
+
+
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET:
 Du behöver ladda ner:
 `npm` `Node js`
