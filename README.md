@@ -3,7 +3,7 @@ A simple javascript game powered by typescript framework and scss along with vit
 
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET:
 Du behöver ladda ner:
-`Npm` `Node js`
+`npm` `Node js`
 Du behöver `git` för att kunna klona ner denna repo i din dator
 ```
 npm install git
