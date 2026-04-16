@@ -129,3 +129,5 @@ registerButton.addEventListener('click', () => {
         registerDivAfter.replaceWith(registerDivBefore);
     }
 });
+
+export {}; // Ensure this file is treated as a module
