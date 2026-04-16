@@ -1,6 +1,21 @@
 # G-5-Game-Of-The-Year-
 A simple javascript game powered by typescript framework and scss along with vite 
 
+INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET:
+Du behöver ladda ner:
+Npm/ Node.js
+Git
+Här klonar du ner repot:
+``` git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git``` 
+För att komma igång med Vite:
+``` npm install vite@latest ```
+För att starta servern:
+``` npm run dev ```
+För att starta TypeScript & SASS:
+``` npm run build ```
+
+KOMMENTERING SKER I SYFTE TILL KORT FÖRKLARING
+
 MULTIPLAYER:
 Player 1 - fredrik
 Player 2 - En funktion, randomize nummer 
@@ -25,27 +40,14 @@ Historik på tärningarna de kastat/ poängen de fått
 - WinBonus
 - ScoreCount (tärning kast)
 - GameMode (antal tärningar/svårighet)
-
-SCSS, Json, TypeScript
-
-Uppdelning av kod, ta hjälp av varandra om man kör fast 
+- ReRoll (max 3)
 
 
-Mappstruktur 
-Namngivning (filer, mappar och funktioner/variabler)
-Konvention kring kommentering (KOMMENTERING SKER I SYFTE TILL KORT FÖRKLARING)
-Information om hur projektet byggs och körs
-
-https://www.figma.com/design/uG6QUZ6Zi1WBKJkJCS4Yra/Untitled?node-id=0-1&m=dev&t=7aMIE3kmhIhlUAb6-1 
-
-
-träningarna ska vara i databas sen tas det random från databasen vilket nummer man får på skärmen 
-re roll (max 3)
-
-vad vi behöver:
+Vad vi behöver:
 välkomstsida, blir hälsad välkommen när man loggar in 
 vid konto logga in/registrera mig (utan autentikation)
 sedan välja nivå av spelet sedan får en förklaring av regler 
-- varje nivå har en egen funktion
-- koppla nivåerna till varandra
-man måste klara nivå 1 för att ta sig vidare 
+- varje mode har en egen funktion
+- koppla mode till varandra
+
+
