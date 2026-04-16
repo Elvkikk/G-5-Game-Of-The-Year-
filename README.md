@@ -3,8 +3,17 @@ A simple javascript game powered by typescript framework and scss along with vit
 
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET:
 Du behöver ladda ner:
-Npm Node js
-Git
+`Npm` `Node js`
+Du behöver `git` för att kunna klona ner denna repo i din dator
+```
+npm install git
+```
+För mera information om git gå in på:
+```
+https://git-scm.com/
+```
+Glöm inte att konfiguera ditt git konto 
+
 Här klonar du ner repot:
 ```
 git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git
