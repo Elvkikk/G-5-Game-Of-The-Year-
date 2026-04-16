@@ -1,20 +1,26 @@
-# G-5-Game-Of-The-Year-
+# Group-5-Game-Of-The-Year-
 A simple javascript game powered by typescript framework and scss along with vite 
 
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET:
 Du behöver ladda ner:
-Npm/ Node.js
+Npm Node js
 Git
 Här klonar du ner repot:
-`git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git`
+```
+git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git
+```
 För att komma igång med Vite:
 ```
 npm install vite@latest
 ```
 För att starta servern:
-``` npm run dev ```
+``` 
+npm run dev
+```
 För att starta TypeScript & SASS:
-``` npm run build ```
+``` 
+npm run build
+```
 
 KOMMENTERING SKER I SYFTE TILL KORT FÖRKLARING
 
