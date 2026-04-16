@@ -12,7 +12,7 @@ För mera information om git gå in på:
 ```
 https://git-scm.com/
 ```
-Glöm inte att konfiguera ditt git konto 
+Glöm inte att konfigurera ditt git konto 
 
 Här klonar du ner repot:
 ```
