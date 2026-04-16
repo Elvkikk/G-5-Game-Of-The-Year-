@@ -26,11 +26,11 @@ För att komma igång med Vite:
 ```
 npm install vite@latest
 ```
-För att starta servern:
+För att starta servern "vite":
 ``` 
 npm run dev
 ```
-För att starta TypeScript & SASS:
+För att starta "tsc && vite build":
 ``` 
 npm run build
 ```
