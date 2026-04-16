@@ -8,7 +8,9 @@ Git
 Här klonar du ner repot:
 `git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git`
 För att komma igång med Vite:
-``` npm install vite@latest ```
+```
+npm install vite@latest
+```
 För att starta servern:
 ``` npm run dev ```
 För att starta TypeScript & SASS:
