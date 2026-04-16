@@ -1,6 +1,7 @@
 # Group-5-Game-Of-The-Year-
 A simple javascript game powered by typescript framework and scss along with vite 
 
+<img width="1183" height="887" alt="image" src="https://github.com/user-attachments/assets/146eea55-8992-4517-a35a-26a885d09757" />
 
 
 
