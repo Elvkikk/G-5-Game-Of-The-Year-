@@ -1,27 +1,54 @@
-function saveUserData(name, email, password, score, highScore) {
-// Hämta befintliga användare från localStorage eller skapa en tom lista om ingen finns
-  const existingUsers = JSON.parse(localStorage.getItem('users')) || [];
+const registerForm = document.getElementById('registerForm') as HTMLFormElement;
 
-// Skapa en ny användare med ett unikt ID och nuvarande datum
-  const newUser = {
-    id: crypto.randomUUID(), // Generera ett unikt ID för användaren
-    name: name,
-    email: email,
-    password: password,
-    score: score,
-    highScore: highScore,
-    joinedAt: new Date().toLocaleString() // Lägg till en timestamp för när användaren skapades
-  };
+if (registerForm) {
+    registerForm.addEventListener('submit', function(event) {
+    // Förhindra att sidan laddas om när formuläret skickas
+    event.preventDefault();
 
-  // Lägg till den nya användaren i vår lokala lista
-  existingUsers.push(newUser);
+    // Hämta alla värden från inmatningsfälten i formuläret
+    const firstName = (document.getElementById('firstName') as HTMLInputElement).value;
+    const lastName = (document.getElementById('lastName') as HTMLInputElement).value;
+    const email = (document.getElementById('newEmail') as HTMLInputElement).value;
+    const username = (document.getElementById('newUsername') as HTMLInputElement).value;
+    const password = (document.getElementById('newPassword') as HTMLInputElement).value;
+    const passwordConfirm = (document.getElementById('newPasswordConfirm') as HTMLInputElement).value;
 
-  // Spara den uppdaterade listan tillbaka till localStorage
-  localStorage.setItem('users', JSON.stringify(existingUsers));
+    // Enkel validering för lösenord
+    if (password !== passwordConfirm) {
+        alert("*obs! Lösenorden matchar inte. Vänligen försök igen.");
+        return;
+    }
 
-  console.log("Användare sparad:", newUser);
-  return newUser;
+    // Skapa användarobjektet
+    const newUser = {
+        id: crypto.randomUUID(), // Unikt ID
+        firstName: firstName,
+        lastName: lastName,
+        email: email,
+        username: username,
+        password: password, 
+        score: 0, // Startpoäng
+        highScore: 0, // Start high score
+        joinedAt: new Date().toLocaleString()
+    };
+
+    // Spara till Local Storage
+    saveUserToLocalStorage(newUser);
+
+    // Töm formuläret och ge feedback
+    registerForm.reset();
+    alert("Registrering lyckades!");
+    });
 }
 
-// 
-saveUserData("Edward Bloom", "edward-bloom@emat.com", "Ost30%-Beer6%", 0, 0);
+// Hjälpfunktion för att hantera listan i Local Storage
+function saveUserToLocalStorage(user: { id: string; firstName: string; lastName: string; email: string; username: string; password: string; score: number; highScore: number; joinedAt: string }) {
+    // Hämta befintlig lista eller skapa en tom array
+    const users = JSON.parse(localStorage.getItem('users') || '[]') as { id: string; firstName: string; lastName: string; email: string; username: string; password: string; score: number; highScore: number; joinedAt: string }[];
+    
+    // Lägg till den nya användaren
+    users.push(user);
+    
+    // Spara tillbaka till Local Storage
+    localStorage.setItem('users', JSON.stringify(users));
+}

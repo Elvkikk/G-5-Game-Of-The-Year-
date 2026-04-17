@@ -18,23 +18,16 @@
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.loginOrRegisterGreetingDiv {
+.RegisterOrLoginGreetingDiv {
   display: flex;
   align-items: center;
   margin-right: 40px;
 }
 
-.loginOrRegisterContainerBefore {
+.RegisterOrLoginContainerBefore {
   display: flex;
   flex-direction: column;
   align-items: center;
-}
-
-.loginDivBefore {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-bottom: 20px;
 }
 
 .registerDivBefore {
@@ -44,18 +37,11 @@
   margin-bottom: 20px;
 }
 
-.loginButton {
-  padding: 10px 20px;
-  font-size: 16px;
-  color: #fff;
-  background-color: #007BFF;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-
-  &:hover {
-    background-color: #0056b3;
-  }
+.loginDivBefore {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .registerButton {
@@ -72,7 +58,21 @@
   }
 }
 
-.loginDivAfter {
+.loginButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.registerDivAfter {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -83,7 +83,7 @@
   }
 }
 
-.registerDivAfter {
+.loginDivAfter {
   display: flex;
   flex-direction: column;
   align-items: center;

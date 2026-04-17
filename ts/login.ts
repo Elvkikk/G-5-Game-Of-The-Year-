@@ -1,9 +1,10 @@
 // Dynamically create a login and register view
 document.body.className = 'bodyLoginView';
 
-const mainContainer = document.createElement('div');
+export const mainContainer = document.createElement('div');
 mainContainer.id = 'mainContainer';
 mainContainer.className = 'mainContainer';
+document.body.appendChild(mainContainer);
 
 const RegisterOrLoginGreetingDiv = document.createElement('div');
 RegisterOrLoginGreetingDiv.id = 'registerOrLoginGreetingDiv';
@@ -12,51 +13,53 @@ RegisterOrLoginGreetingDiv.innerHTML = `
 <h2>Välkommen Edward Bloom</h2>
 <p>Vad vill du käka idag?</p>
 `;
+mainContainer.appendChild(RegisterOrLoginGreetingDiv);
 
-const loginOrRegisterContainerBefore = document.createElement('div');
-loginOrRegisterContainerBefore.id = 'loginOrRegisterContainerBefore';
-loginOrRegisterContainerBefore.className = 'loginOrRegisterContainerBefore';
-
+const RegisterOrLoginContainerBefore = document.createElement('div');
+RegisterOrLoginContainerBefore.id = 'registerOrLoginContainerBefore';
+RegisterOrLoginContainerBefore.className = 'registerOrLoginContainerBefore';
+mainContainer.appendChild(RegisterOrLoginContainerBefore);
 
 const registerDivBefore = document.createElement('div');
 registerDivBefore.id = 'registerDivBefore';
 registerDivBefore.className = 'registerDivBefore';
+
 const registerButton = document.createElement('button');
 registerButton.textContent = 'Registrera';
 registerButton.id = 'registerButton';
 registerButton.className = 'registerButton';
-// Event listener to toggle between login and register views
+
+registerDivBefore.appendChild(registerButton);
+RegisterOrLoginContainerBefore.appendChild(registerDivBefore);
+
+// Här får använare växla mellan välkomst sidan och register sidan
 registerButton.addEventListener('click', () => {
   registerDivBefore.replaceWith(registerDivAfter);
 });
-registerDivBefore.appendChild(registerButton);
 
 // Create login and register buttons
 const loginDivBefore = document.createElement('div');
 loginDivBefore.id = 'loginDivBefore';
 loginDivBefore.className = 'loginDivBefore';
+
 const loginButton = document.createElement('button');  
 loginButton.textContent = 'Logga in';
 loginButton.id = 'loginButton';
 loginButton.className = 'loginButton';
-// Event listener to toggle between login and register views
+
+loginDivBefore.appendChild(loginButton);
+RegisterOrLoginContainerBefore.appendChild(loginDivBefore);
+
+// Här får användare växla mellan välkomst sidan och login sidan
 loginButton.addEventListener('click', () => {
     loginDivBefore.replaceWith(loginDivAfter);
 });
-loginDivBefore.appendChild(loginButton);
-
-// Append 
-document.body.appendChild(mainContainer);
-mainContainer.appendChild(RegisterOrLoginGreetingDiv);
-mainContainer.appendChild(loginOrRegisterContainerBefore);
-loginOrRegisterContainerBefore.appendChild(loginDivBefore);
-loginOrRegisterContainerBefore.appendChild(registerDivBefore);
 
 // Create the login and register forms
-const loginAndRegisterContainerAfter = document.createElement('div');
-loginAndRegisterContainerAfter.id = 'loginAndRegisterContainerAfter';
-loginAndRegisterContainerAfter.className = 'loginAndRegisterContainerAfter';
-mainContainer.appendChild(loginAndRegisterContainerAfter);
+const RegisterAndLoginContainerAfter = document.createElement('div');
+RegisterAndLoginContainerAfter.id = 'registerAndLoginContainerAfter';
+RegisterAndLoginContainerAfter.className = 'registerAndLoginContainerAfter';
+mainContainer.appendChild(RegisterAndLoginContainerAfter);
 
 // Create the register form
 const registerDivAfter = document.createElement('div');
@@ -65,12 +68,12 @@ registerDivAfter.className = 'registerDivAfter';
 registerDivAfter.innerHTML = `
 <h2 class="registerTitle">Registrera ditt konto</h2>
 <form id="registerForm">
-//fornanm, efternamn, email, användarnamn, lösenord
-<label for="Name">Förnamn:</label>
-<input type="text" id="Name" name="newName" required />
+<!--fornanm, efternamn, email, användarnamn, lösenord-->
+<label for="firstName">Förnamn:</label>
+<input type="text" id="firstName" name="newFirstName" required />
 <br />
-<label for="afternamn">Efternamn:</label>
-<input type="text" id="afternamn" name="newAfternamn" required />
+<label for="lastName">Efternamn:</label>
+<input type="text" id="lastName" name="newLastName" required />
 <br />
 <label for="newEmail">E-post:</label>
 <input type="email" id="newEmail" name="newEmail" required />
@@ -88,6 +91,7 @@ registerDivAfter.innerHTML = `
 </form>
 `;
 
+// Kontrollera att 
 function validatePasswordMatch() {
   const passwordInput = document.getElementById('newPassword') as HTMLInputElement;
   const confirmPasswordInput = document.getElementById('newPasswordConfirm') as HTMLInputElement;
@@ -155,4 +159,3 @@ registerButton.addEventListener('click', () => {
     }
 });
 
-export {}; // Ensure this file is treated as a module
