@@ -1,11 +1,7 @@
 {
-  "id": "",
-  "firstName": "",
-  "lastName": "",
-  "email": "",
-  "username": "",
-  "password": "",
-  "score": 0,
-  "highScore": 0,
-  "joinedAt": ""
+  "users": [
+    {
+      "users": []
+    }
+  ]
 }
