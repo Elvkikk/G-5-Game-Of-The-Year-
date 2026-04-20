@@ -35,6 +35,13 @@ if (registerForm) {
     // Spara till Local Storage
     saveUserToLocalStorage(newUser);
 
+    // Spara till db.json via json-server
+    fetch('http://localhost:3002/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(newUser)
+    }).catch(() => console.warn('json-server inte tillgänglig, användaren sparades bara i localStorage.'));
+
     // Töm formuläret och ge feedback
     registerForm.reset();
     alert("Registrering lyckades!");

@@ -9,39 +9,49 @@
 }
 
 .mainContainer {
-  background-color: rgba(255, 255, 255, 0.8);
+  background-color: transparent;
+  height: auto;
+  width: auto;
   display: flex;
   flex-direction: row;
   align-items: center;
   padding: 40px;
   border-radius: 10px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
 }
 
 .RegisterOrLoginGreetingDiv {
+  background-color: rgba(193, 240, 99, 0.8);
   display: flex;
   align-items: center;
+  justify-content: center;
+  width: 2000px;
+  height: 50px;
+  border-radius: 10px;
+  padding-top: 1px;
   margin-right: 40px;
 }
 
 .RegisterOrLoginContainerBefore {
+  background-color: transparent;
   display: flex;
   flex-direction: column;
-  align-items: center;
 }
 
 .registerDivBefore {
-  display: flex;
-  flex-direction: column;
+  background-color: rgba(49, 206, 237, 0.8);
   align-items: center;
+  justify-content: center;
   margin-bottom: 20px;
 }
 
 .loginDivBefore {
-  display: flex;
-  flex-direction: column;
+  background-color: rgba(238, 66, 224, 0.8);
   align-items: center;
+  justify-content: center;
   margin-bottom: 20px;
+  
 }
 
 .registerButton {
@@ -76,20 +86,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  &:hover {
-    cursor: zoom-in; /* Change cursor to zoom-in on hover */
-    transform: scale(1.05); /* Slightly enlarge the element on hover */
-    transition: transform 0.3s ease; /* Smooth transition for the scaling effect */
-  }
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+  perspective: 800px; 
 }
 
 .loginDivAfter {
   display: flex;
   flex-direction: column;
   align-items: center;
-  &:hover {
-    cursor: zoom-in; /* Change cursor to zoom-in on hover */
-    transform: scale(1.05); /* Slightly enlarge the element on hover */
-    transition: transform 0.3s ease; /* Smooth transition for the scaling effect */
-  }
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+  perspective: 800px;
 }
