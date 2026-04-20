@@ -1,6 +1,7 @@
 // Dynamically create a login and register view
 
 import '../scss/login.scss';
+import { setupRegisterForm } from './local-storage.ts';
 
 document.body.className = 'bodyLoginView';
 
@@ -78,6 +79,7 @@ registerDivAfter.innerHTML = `
 function registerBtn() {
   document.getElementById('registerButton')?.addEventListener('click', () => {
     registerDivBefore.replaceWith(registerDivAfter);
+    setupRegisterForm();
     registerDivAfter.style.transform = 'rotateY(90deg)';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -164,14 +166,8 @@ loginForm.addEventListener('submit', (event) => {
 });
 
 const registerForm = document.getElementById('registerForm') as HTMLFormElement;
-registerForm.addEventListener('submit', (event) => {
+registerForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  const firstName = (document.getElementById('firstName') as HTMLInputElement).value;
-  const lastName = (document.getElementById('lastName') as HTMLInputElement).value;
-  const email = (document.getElementById('newEmail') as HTMLInputElement).value;
-  const username = (document.getElementById('newUsername') as HTMLInputElement).value;
-  const password = (document.getElementById('newPassword') as HTMLInputElement).value;
-  console.log(`Förnamn: ${firstName}, Efternamn: ${lastName}, E-post: ${email}, Användarnamn: ${username}, Lösenord: ${password}`);
 });
 
 
