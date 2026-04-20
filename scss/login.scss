@@ -1,0 +1,101 @@
+.bodyLoginView {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-image: url('./img/Solid-Red-Dice-set-of-2.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+.mainContainer {
+  background-color: transparent;
+  height: auto;
+  width: auto;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+
+}
+
+.RegisterOrLoginGreetingDiv {
+  background-color: rgba(193, 240, 99, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2000px;
+  height: 50px;
+  border-radius: 10px;
+  padding-top: 1px;
+  margin-right: 40px;
+}
+
+.RegisterOrLoginContainerBefore {
+  background-color: transparent;
+  display: flex;
+  flex-direction: column;
+}
+
+.registerDivBefore {
+  background-color: rgba(49, 206, 237, 0.8);
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.loginDivBefore {
+  background-color: rgba(238, 66, 224, 0.8);
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  
+}
+
+.registerButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #28A745;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #218838;
+  }
+}
+
+.loginButton {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #007BFF;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #0056b3;
+  }
+}
+
+.registerDivAfter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+  perspective: 800px; 
+}
+
+.loginDivAfter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.8s ease;
+  transform-style: preserve-3d;
+  perspective: 800px;
+}

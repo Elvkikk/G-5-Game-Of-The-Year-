@@ -1,0 +1,16 @@
+{
+  "users": [
+    {
+      "id": "jqFUdIrjcdk",
+      "firstName": "Elvis",
+      "lastName": "Kika",
+      "email": "elviskika19@outlook.com",
+      "username": "elvkikk",
+      "password": "Fredrick",
+      "score": 0,
+      "highScore": 0,
+      "joinedAt": "19/04/2026, 08:19:37"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
