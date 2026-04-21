@@ -1,6 +1,7 @@
-const registerForm = document.getElementById('registerForm') as HTMLFormElement;
+export function setupRegisterForm() {
+    const registerForm = document.getElementById('registerForm') as HTMLFormElement;
 
-if (registerForm) {
+    if (registerForm) {
     registerForm.addEventListener('submit', function(event) {
     // Förhindra att sidan laddas om när formuläret skickas
     event.preventDefault();
@@ -36,7 +37,7 @@ if (registerForm) {
     saveUserToLocalStorage(newUser);
 
     // Spara till db.json via json-server
-    fetch('http://localhost:3002/users', {
+    fetch('http://localhost:3001/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newUser)
@@ -46,6 +47,7 @@ if (registerForm) {
     registerForm.reset();
     alert("Registrering lyckades!");
     });
+    }
 }
 
 // Hjälpfunktion för att hantera listan i Local Storage

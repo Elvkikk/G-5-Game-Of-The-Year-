@@ -1,6 +1,7 @@
 // Dynamically create a login and register view
 
 import '../scss/login.scss';
+import { setupRegisterForm } from './local-storage.ts';
 
 document.body.className = 'bodyLoginView';
 
@@ -78,6 +79,7 @@ registerDivAfter.innerHTML = `
 function registerBtn() {
   document.getElementById('registerButton')?.addEventListener('click', () => {
     registerDivBefore.replaceWith(registerDivAfter);
+    setupRegisterForm();
     registerDivAfter.style.transform = 'rotateY(90deg)';
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
