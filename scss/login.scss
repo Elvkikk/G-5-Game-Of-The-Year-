@@ -1,101 +1,176 @@
-.bodyLoginView {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-image: url('./img/Solid-Red-Dice-set-of-2.jpg');
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  box-sizing: border-box;
+  background: url('img/game-dice-wallpaper-preview.jpg') no-repeat center center fixed;
   background-size: cover;
-  background-position: center;
 }
 
-.mainContainer {
-  background-color: transparent;
+.register-and-login-div-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(920px, 100%);
+  min-height: 520px;
   height: auto;
-  width: auto;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 40px;
+  padding: 32px;
+  box-sizing: border-box;
   border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-
+  margin: 60px 0;
+  transform: translateY(-70px);
 }
 
-.RegisterOrLoginGreetingDiv {
-  background-color: rgba(193, 240, 99, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2000px;
-  height: 50px;
-  border-radius: 10px;
-  padding-top: 1px;
-  margin-right: 40px;
-}
-
-.RegisterOrLoginContainerBefore {
-  background-color: transparent;
+.greeting-div {
   display: flex;
   flex-direction: column;
-}
-
-.registerDivBefore {
-  background-color: rgba(49, 206, 237, 0.8);
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
+  width: 100%;
+  min-height: 120px;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 0 0 16px;
+  box-sizing: border-box;
 }
 
-.loginDivBefore {
-  background-color: rgba(238, 66, 224, 0.8);
+.greeting-div h2 {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff5722 0%, #0bd4ef 45%, #73e684 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.greeting-div p {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #d0f019 0%, #adabef 50%, #ace5dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.register-or-login-div {
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: 20px;
-  
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.registerButton {
+#register-button {
+  position: relative;
   padding: 10px 20px;
   font-size: 16px;
   color: #fff;
-  background-color: #28A745;
+  background-color: #c91de7;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transform: translateY(-20px);
+  overflow: hidden;
+  z-index: 0;
 
-  &:hover {
-    background-color: #218838;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d0f019 0%, #45d714 50%, #f40f48 100%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  &:hover::after {
+    opacity: 1;
   }
 }
 
-.loginButton {
+#login-button {
+  position: relative;
   padding: 10px 20px;
+  margin: 10px 0;
   font-size: 16px;
-  color: #fff;
-  background-color: #007BFF;
+  color: #fcf9f9;
+  background-color: #5355de;
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  transform: translateY(-15px);
+  overflow: hidden;
+  z-index: 0;
 
-  &:hover {
-    background-color: #0056b3;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d0f019 0%, #d74814 50%, #2a0ff4 100%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  &:hover::after {
+    opacity: 1;
   }
 }
 
-.registerDivAfter {
-  display: flex;
+.register-form-div {
+  display: none;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.8s ease;
-  transform-style: preserve-3d;
-  perspective: 800px; 
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
 }
 
-.loginDivAfter {
-  display: flex;
+.login-form-div {
+  display: none;
   flex-direction: column;
   align-items: center;
-  transition: transform 0.8s ease;
-  transform-style: preserve-3d;
-  perspective: 800px;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.register-title, .login-title {
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.register-form-div {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+
+  .register-and-login-div-container {
+    min-height: 460px;
+    padding: 18px;
+  }
+
+  .greeting-div {
+    min-height: 100px;
+    padding: 10px 12px;
+  }
 }
