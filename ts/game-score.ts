@@ -1,4 +1,4 @@
-export type GameMode      = 'easy' | 'normal';
+export type GameMode      = 'easy' | 'normal' | 'hard';
 export type PlayerType    = 'human' | 'bot';
 export type GameStatus    = 'lobby' | 'playing' | 'gameover';
 export type RollEventType = 'normal' | 'pair' | 'bonus' | 'reset' | 'win' | 'reroll';
@@ -71,6 +71,24 @@ export interface ScoreResult {
   willReset:   boolean;
 }
 
+export interface HardmodeDice{
+  side1 : number;
+  side2 : number;
+  side3 : number;
+  side4 : number;
+  side5 : number;
+  side6 : number;
+}
+
+const HardmodeDice = {
+  side1: 1,
+  side2: 3,
+  side3: 6,
+  side4: -1,
+  side5: -3,
+  side6: -6,
+};
+
 
 export const DICE_COUNT  = 2 as const;
 export const DICE_SIDES  = 6 as const;
@@ -79,15 +97,21 @@ export const MAX_REROLLS = 3;
 export const MODE_WIN_TARGET: Record<GameMode, number> = {
   easy:   30,
   normal: 50,
+  hard:   50,
 };
 
 // hur tärningarna rullas och adderas 
 
-export const rollOne = (): number =>
-  Math.floor(Math.random() * DICE_SIDES) + 1;
+export const rollOne = (mode: GameMode = 'normal'): number => {
+  if (mode === 'hard') {
+    const hardValues = [1, 3, 6, -1, -3, -6];
+    return hardValues[Math.floor(Math.random() * hardValues.length)];
+  }
+  return Math.floor(Math.random() * DICE_SIDES) + 1;
+};
 
-export const rollAll = (): number[] =>
-  [rollOne(), rollOne()];
+export const rollAll = (mode: GameMode = 'normal'): number[] =>
+  [rollOne(mode), rollOne(mode)];
 
 export const totalSum = (dice: number[]): number =>
   dice.reduce((a, b) => a + b, 0);
@@ -101,8 +125,8 @@ export const pairSum = (dice: number[]): number =>
 export const pairIndices = (dice: number[]): number[] =>
   hasPair(dice) ? [0, 1] : [];
 
-export const rerollDice = (current: number[], kept: number[]): number[] =>
-  current.map((v, i) => kept.includes(i) ? v : rollOne());
+export const rerollDice = (current: number[], kept: number[], mode: GameMode = 'normal'): number[] =>
+  current.map((v, i) => kept.includes(i) ? v : rollOne(mode));
 
 export function countValues(dice: number[]): Record<number, number> {
   return dice.reduce<Record<number, number>>(
