@@ -1,11 +1,12 @@
+import type { GameConfig } from "./declarations";
 import { GAME_CONFIGS } from "./game-modes";
 
 export class GameMenu {
-    onStart: { (mode: GameMode): void };
+    onStart: { (config: GameConfig): void };
     menuElement: HTMLDivElement;
     selectedMode: keyof typeof GAME_CONFIGS | null = null;
 
-    constructor(onStart: { (mode: GameMode): void }) {
+    constructor(onStart: { (config: GameConfig): void }) {
         this.onStart = onStart;
         this.menuElement = document.createElement("div");
         this.menuElement.id = "menu";
@@ -42,7 +43,7 @@ export class GameMenu {
         doubleBtn.addEventListener("click", function() {
             self.selectedMode = "double";
             self.updateUI();
-        })
+        });
 
         modeContainer.appendChild(standard25Btn);
         modeContainer.appendChild(standard50Btn);
@@ -57,7 +58,8 @@ export class GameMenu {
 
         playBtn.addEventListener("click", function() {
             if (self.selectedMode) {
-            self.onStart(self.selectedMode);
+            const config = GAME_CONFIGS[self.selectedMode];
+            self.onStart(config);
             }
         });
 
