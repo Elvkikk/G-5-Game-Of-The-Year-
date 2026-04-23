@@ -1,9 +1,9 @@
-type GameMode = "easy" | "hard" | null;
+import { GAME_CONFIGS } from "./game-modes";
 
 export class GameMenu {
     onStart: { (mode: GameMode): void };
     menuElement: HTMLDivElement;
-    selectedMode: GameMode = null;
+    selectedMode: keyof typeof GAME_CONFIGS | null = null;
 
     constructor(onStart: { (mode: GameMode): void }) {
         this.onStart = onStart;
@@ -23,22 +23,30 @@ export class GameMenu {
         const modeContainer = document.createElement("div");
         modeContainer.id = "mode-select";
 
-        const easyBtn = document.createElement("button");
-        easyBtn.textContent = "Easy";
-        easyBtn.addEventListener("click", function() {
-            self.selectedMode = "easy";
+        const standard25Btn = document.createElement("button");
+        standard25Btn.textContent = "Standard 25";
+        standard25Btn.addEventListener("click", function() {
+            self.selectedMode = "standard25";
             self.updateUI();
         });
 
-        const hardBtn = document.createElement("button");
-        hardBtn.textContent = "Hard";
-        hardBtn.addEventListener("click", function() {
-            self.selectedMode = "hard";
+        const standard50Btn = document.createElement("button");
+        standard50Btn.textContent = "Standard 50";
+        standard50Btn.addEventListener("click", function() {
+            self.selectedMode = "standard50";
             self.updateUI();
         });
 
-        modeContainer.appendChild(easyBtn);
-        modeContainer.appendChild(hardBtn);
+        const doubleBtn = document.createElement("button");
+        doubleBtn.textContent = "Dubbel";
+        doubleBtn.addEventListener("click", function() {
+            self.selectedMode = "double";
+            self.updateUI();
+        })
+
+        modeContainer.appendChild(standard25Btn);
+        modeContainer.appendChild(standard50Btn);
+        modeContainer.appendChild(doubleBtn);
         this.menuElement.appendChild(modeContainer);
 
         // Play-knapp
