@@ -1,0 +1,348 @@
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 0;
+  box-sizing: border-box;
+  background: url('img/wp12230840.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+
+.register-and-login-div-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: min(920px, 100%);
+  min-height: 520px;
+  height: auto;
+  padding: 32px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  margin: 60px 0;
+  transform: translateY(-70px);
+}
+
+.greeting-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+  border-radius: 10px;
+  padding: 12px 20px;
+  margin: 0 0 16px;
+  box-sizing: border-box;
+}
+
+.greeting-div h2 {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ff5722 0%, #0bd4ef 45%, #73e684 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.greeting-div p {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #d0f019 0%, #adabef 50%, #ace5dc 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.register-or-login-div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#register-button {
+  position: relative;
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #c91de7;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transform: translateY(-40px);
+  overflow: hidden;
+  z-index: 0;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d0f019 0%, #45d714 50%, #f40f48 100%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+#login-button {
+  position: relative;
+  padding: 10px 20px;
+  margin: 10px 0;
+  font-size: 16px;
+  color: #fcf9f9;
+  background-color: #5355de;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transform: translateY(-30px);
+  overflow: hidden;
+  z-index: 0;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #d0f019 0%, #d74814 50%, #2a0ff4 100%);
+    opacity: 0;
+    transition: opacity 300ms ease;
+    border-radius: inherit;
+    z-index: -1;
+  }
+  
+  &:hover::after {
+    opacity: 1;
+  }
+}
+
+.register-form-div {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.login-form-div {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+#register-form label {
+  font-weight: 600;
+  background: linear-gradient(135deg, #d0f019 0%, #45d714 50%, #f40f48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+#firstName,
+#lastName,
+#email,
+#register-username,
+#register-password,
+#passwordConfirm {
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  background:
+  linear-gradient(#121212, #121212) padding-box,
+  linear-gradient(135deg, #d0f019 0%, #45d714 50%, #f40f48 100%) border-box;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+#register-submit-btn, #register-form-back-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fcf9f9;
+  background-image: linear-gradient(120deg, #0f9b0f 0%, #2ecc71 45%, #f1c40f 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-position 500ms ease, color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  
+  &:hover {
+    color: #fff;
+    background-position: 100% 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: button-gradient-flow 2s linear infinite; /* gör att bakgrundsgradienten rör sig kontinuerligt */
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  }
+}
+
+#login-form label[for='username'],
+#login-form label[for='password'] {
+  font-weight: 600;
+  background: linear-gradient(135deg, #ffe45e 0%, #5af4d5 55%, #4a6cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+#username {
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  background:
+  linear-gradient(#121212, #121212) padding-box,
+  linear-gradient(135deg, #2fb6ff 0%, #35d07f 45%, #ffe45e 100%) border-box;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+#password {
+  color: #fff;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  padding: 10px 12px;
+  outline: none;
+  background:
+  linear-gradient(#121212, #121212) padding-box,
+  linear-gradient(135deg, #ff8a00 0%, #ff4d4d 45%, #4a6cff 100%) border-box;
+  transition: box-shadow 220ms ease, transform 220ms ease;
+}
+
+#username:focus,
+#password:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 3px rgba(79, 182, 255, 0.25);
+}
+
+#login-button-log-in-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fcf9f9;
+  background-image: linear-gradient(120deg, #0f9b0f 0%, #2ecc71 45%, #f1c40f 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-position 500ms ease, color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  
+  &:hover {
+    color: #fff;
+    background-position: 100% 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: button-gradient-flow 2s linear infinite;/*  gör att bakgrundsgradienten rör sig kontinuerligt */
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  }
+}
+
+#login-back-btn {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fcf9f9;
+  background-image: linear-gradient(120deg, #ff4d4d 0%, #ff8a00 45%, #4a6cff 100%);
+  background-size: 200% 200%;
+  background-position: 0% 50%;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-position 500ms ease, color 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+  
+  &:hover {
+    color: #fff;
+    background-position: 100% 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: button-gradient-flow 2s linear infinite;
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  }
+}
+
+@keyframes button-gradient-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  
+  50% {
+    background-position: 100% 50%;
+  }
+  
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+
+
+.register-title, .login-title {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #ffe45e 0%, #35d07f 45%, #2fb6ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+  
+  .register-and-login-div-container {
+    min-height: 460px;
+    padding: 18px;
+  }
+  
+  .greeting-div {
+    min-height: 100px;
+    padding: 10px 12px;
+  }
+}
+
+footer {
+  align-self: stretch;
+  margin-top: auto;
+  height: clamp(60px, 9vw, 90px); /* gör att foten är minst 60px hög, men kan växa upp till 90px beroende på skärmbredden */
+  overflow: hidden;
+}
+.footer-dice-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
