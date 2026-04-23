@@ -9,10 +9,10 @@ export function setupRegisterForm() {
     // Hämta alla värden från inmatningsfälten i formuläret
     const firstName = (document.getElementById('firstName') as HTMLInputElement).value;
     const lastName = (document.getElementById('lastName') as HTMLInputElement).value;
-    const email = (document.getElementById('newEmail') as HTMLInputElement).value;
-    const username = (document.getElementById('newUsername') as HTMLInputElement).value;
-    const password = (document.getElementById('newPassword') as HTMLInputElement).value;
-    const passwordConfirm = (document.getElementById('newPasswordConfirm') as HTMLInputElement).value;
+    const email = (document.getElementById('email') as HTMLInputElement).value;
+    const username = (document.getElementById('register-username') as HTMLInputElement).value;
+    const password = (document.getElementById('register-password') as HTMLInputElement).value;
+    const passwordConfirm = (document.getElementById('passwordConfirm') as HTMLInputElement).value;
 
     // Enkel validering för lösenord
     if (password !== passwordConfirm) {
@@ -37,7 +37,7 @@ export function setupRegisterForm() {
     saveUserToLocalStorage(newUser);
 
     // Spara till db.json via json-server
-    fetch('http://localhost:3002/users', {
+    fetch('http://localhost:3001/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(newUser)
