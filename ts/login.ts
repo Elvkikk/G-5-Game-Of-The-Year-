@@ -10,10 +10,17 @@ function showGreetingView() {
   document.querySelector('.login-form-div')?.setAttribute('style', 'display: none;');
 }
 
-function showRegisterFormView() {
-  document.querySelector('.greeting-div')?.setAttribute('style', 'display: none;');
-  document.querySelector('.register-or-login-div')?.setAttribute('style', 'display: none;');
-  document.querySelector('.register-form-div')?.setAttribute('style', 'display: flex;');
+function registerBtn() {
+  document.getElementById('registerButton')?.addEventListener('click', () => {
+    registerDivBefore.replaceWith(registerDivAfter);
+    setupRegisterForm();
+    registerDivAfter.style.transform = 'rotateY(90deg)';
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        registerDivAfter.style.transform = 'rotateY(0deg)';
+      });
+    });
+  });
 }
 
 function showLoginFormView() {
@@ -89,6 +96,10 @@ export function isLoggedIn(username: string, password: string): boolean {
 }
 
 
+const registerForm = document.getElementById('registerForm') as HTMLFormElement;
+registerForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+});
 
 
 

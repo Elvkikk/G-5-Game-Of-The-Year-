@@ -44,7 +44,5 @@
       "highScore": 0,
       "joinedAt": "23/04/2026, 07:50:07"
     }
-  ],
-  "games": [],
-  "$schema": "./node_modules/json-server/schema.json"
+  ]
 }
