@@ -4,11 +4,60 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>game-of-the-year</title>
-    <script type="module" crossorigin src="/assets/index-0hzqtdrI.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Cn2xes-O.css">
+    <title>Game of the year</title>
+    <script type="module" crossorigin src="/assets/index-C-_6qA6P.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-t4UR_Xb0.css">
   </head>
   <body>
     <div id="app"></div>
+    
+    <div class="register-and-login-div-container">
+      <div class="greeting-div">
+        <h2>Welcome to Game of the Year!</h2>
+        <p>Please register or log in to continue.</p>
+      </div>
+      <div class="register-or-login-div">
+        <button id="register-button">Register</button>
+        <button id="login-button">Log In</button>
+      </div>
+      <div class="register-form-div">
+        <h2 class="register-title">Registrera ditt konto</h2>
+        <form id="register-form">
+            <label for="firstName">Förnamn:</label>
+            <input type="text" id="firstName" name="newFirstName" required/>
+            <br/>
+            <label for="lastName">Efternamn:</label>
+            <input type="text" id="lastName" name="newLastName" required/>
+            <br/>
+            <label for="newEmail">E-post:</label>
+            <input type="email" id="newEmail" name="newEmail" required/>
+            <br/>
+            <label for="newUsername">Användarnamn:</label>
+            <input type="text" id="newUsername" name="newUsername" required/>
+            <br/>
+            <label for="newPassword">Lösenord:</label>
+            <input type="password" id="newPassword" name="newPassword" required/>
+            <br/>
+            <label for="newPasswordConfirm">Bekräfta lösenord:</label>
+            <input type="password" id="newPasswordConfirm" name="newPasswordConfirm" required/>
+            <br/>
+            <button type="submit">Registrera</button>
+            <button type="button" id="register-form-back-btn">Gåt tillbacka</button>
+        </form>
+      </div>
+      <div class="login-form-div">
+        <h2 class="login-title">Log In</h2>
+        <form id="login-form">
+            <label for="username">Användarnamn:</label>
+            <input type="text" id="username" name="username" required />
+            <br />
+            <label for="password">Lösenord:</label>
+            <input type="password" id="password" name="password" required />
+             <br />
+            <button type="submit">Logga in</button>
+            <button type="button" id="login-back-btn">Gå tillbacka</button>
+        </form>
+      </div>
+    </div>  
   </body>
 </html>
