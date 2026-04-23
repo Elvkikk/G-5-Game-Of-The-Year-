@@ -51,12 +51,43 @@ function backBtnloginForm () {
 });
 }
 
+function setupLoginForm() {
+  const loginForm = document.querySelector('#login-form') as HTMLFormElement | null;
+  if (!loginForm) return;
+
+  loginForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const username = (document.getElementById('username') as HTMLInputElement | null)?.value.trim() ?? '';
+    const password = (document.getElementById('password') as HTMLInputElement | null)?.value ?? '';
+
+    const ok = isLoggedIn(username, password);
+    if (!ok) {
+      alert('Fel anvandarnamn eller losenord.');
+    }
+  });
+}
+
 setupRegisterForm();
 registerBtn();
 loginBtn();
 backBtnRegisterForm();
 backBtnloginForm();
+setupLoginForm();
 showGreetingView();
+
+export function isLoggedIn(username: string, password: string): boolean { 
+  const users = JSON.parse(localStorage.getItem('users') || '[]') as Array<{ username: string; password: string }>;
+  const match = users.some((u) => u.username === username && u.password === password);
+
+  if (match) {
+    window.location.hash = 'mode-easy';
+    return true;
+  }
+
+  return false;
+}
+
 
 
 

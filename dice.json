@@ -1,0 +1,32 @@
+{
+  "dice1": {
+    "id": "Dice 1",
+    "number": 1,
+    "image": "ts/img/dice1.png"
+  },
+  "dice2": {
+    "id": "Dice 2",
+    "number": 2,
+    "image": "ts/img/dice2.png"
+  },
+  "dice3": {
+    "id": "Dice 3",
+    "number": 3,
+    "image": "ts/img/dice3.png"
+  },
+  "dice4": {
+    "id": "Dice 4",
+    "number": 4,
+    "image": "ts/img/dice4.png"
+  },
+  "dice5": {
+    "id": "Dice 5",
+    "number": 5,
+    "image": "ts/img/dice5.png"
+  },
+  "dice6": {
+    "id": "Dice 6",
+    "number": 6,
+    "image": "ts/img/dice6.png"
+  }
+}
