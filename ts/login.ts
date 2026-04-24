@@ -10,19 +10,6 @@ function showGreetingView() {
   document.querySelector('.login-form-div')?.setAttribute('style', 'display: none;');
 }
 
-function registerBtn() {
-  document.getElementById('registerButton')?.addEventListener('click', () => {
-    registerDivBefore.replaceWith(registerDivAfter);
-    setupRegisterForm();
-    registerDivAfter.style.transform = 'rotateY(90deg)';
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        registerDivAfter.style.transform = 'rotateY(0deg)';
-      });
-    });
-  });
-}
-
 function showLoginFormView() {
   document.querySelector('.greeting-div')?.setAttribute('style', 'display: none;');
   document.querySelector('.register-or-login-div')?.setAttribute('style', 'display: none;');
