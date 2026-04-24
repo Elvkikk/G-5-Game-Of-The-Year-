@@ -1,6 +1,6 @@
 import './login.ts';
 import './local-storage.ts';
-import { initEasyModeDiceRoll } from './mode-easy.ts';
+import { initEasyModeDiceRoll } from './game-preview.ts';
 
 function renderRoute() {
 	const inEasyMode = window.location.hash === '#game-preview';
