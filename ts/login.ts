@@ -75,7 +75,7 @@ export function isLoggedIn(username: string, password: string): boolean {
   const match = users.some((u) => u.username === username && u.password === password);
 
   if (match) {
-    window.location.hash = 'mode-easy';
+    window.location.hash = 'game-preview';
     return true;
   }
 
