@@ -1,5 +1,5 @@
 export function setupRegisterForm() {
-    const registerForm = document.getElementById('registerForm') as HTMLFormElement;
+    const registerForm = document.getElementById('register-form') as HTMLFormElement | null;
 
     if (registerForm) {
     registerForm.addEventListener('submit', function(event) {

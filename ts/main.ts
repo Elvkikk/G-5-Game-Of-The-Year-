@@ -1,21 +1,18 @@
 import './login.ts';
 import './local-storage.ts';
-import { initEasyModeDiceRoll } from './mode-easy.ts';
+import { initGamePreview } from './game.ts';
 
-function renderRoute() {
-	const inEasyMode = window.location.hash === '#mode-easy';
-	const loginContainer = document.querySelector('.register-and-login-div-container') as HTMLElement | null;
-
-	if (inEasyMode) {
-		if (loginContainer) loginContainer.style.display = 'none'; // Hide login/register view when in easy mode
-		initEasyModeDiceRoll();
-		return;
+function renderApp() {
+	// Keep legacy links from old easy-mode route from affecting current UI.
+	if (window.location.hash === '#mode-easy') {
+		history.replaceState(null, '', window.location.pathname + window.location.search);
 	}
 
 	const app = document.getElementById('app');
-	if (app) app.innerHTML = '';
-	if (loginContainer) loginContainer.style.display = 'flex'; // Show login/register view when not in easy mode
+	if (app) initGamePreview();
+
+	const loginContainer = document.querySelector('.register-and-login-div-container') as HTMLElement | null;
+	if (loginContainer) loginContainer.style.display = 'flex';
 }
 
-window.addEventListener('hashchange', renderRoute); // Listen for hash changes to update the view
-renderRoute();
+renderApp();
