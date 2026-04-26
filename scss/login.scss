@@ -19,7 +19,8 @@ footer {
   height: clamp(60px, 9vw, 90px); /* gör att foten är minst 60px hög, men kan växa upp till 90px beroende på skärmbredden */
   overflow: hidden;
 }
-.footer-dice-image {
+#footer-dice-image {
+
   width: 100%;
   height: 100%;
   display: block;
