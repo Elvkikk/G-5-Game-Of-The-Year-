@@ -1,3 +1,14 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 0 0;
+  box-sizing: border-box;
+  background: url('img/wp12230840.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
 
 header {
   width: 100%;
@@ -23,17 +34,6 @@ header {
   }
 }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 24px 0 0;
-  box-sizing: border-box;
-  background: url('img/wp12230840.jpg') no-repeat center center fixed;
-  background-size: cover;
-}
 
 .login-div {
   background-color: rgba(255, 255, 255, 0.8);
@@ -44,6 +44,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+  transform: translateY(200px);
 }
 
 .login-title {
@@ -74,6 +75,14 @@ body {
     transform: translateY(1px);
     box-shadow: 0 2px 4px rgba(0, 86, 179, 0.2);
   }
+
+  &:hover {
+    border-radius: 4px;
+    border: 1px solid transparent;
+    border-image: linear-gradient(135deg, #dd2267 0%, #16ce5a 50%, #0027b3 100%) 1;
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.1);
+    transform: translateY(-1px);
+  }
 }
 
 .login-submit-btn {
@@ -89,7 +98,7 @@ body {
   &:hover {
     background: linear-gradient(135deg, #007BFF 0%, #adce16 50%, #aa00b3 100%);
     box-shadow: 0 4px 8px rgba(0, 86, 179, 0.2);
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
 
   &:active {
