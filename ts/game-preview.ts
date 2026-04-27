@@ -1,5 +1,7 @@
 import type { GameConfig } from "./declarations";
 import { GAME_CONFIGS } from "./game-modes";
+import { showScoreboard } from "./scoreboard";
+import '../scss/game-score.scss';
 
 let selectedMode = null as keyof typeof GAME_CONFIGS | null;
 let menuElement: HTMLDivElement | null = null;
@@ -60,8 +62,20 @@ export function createMenu(onStart: { (config: GameConfig): void }) {
 
     menuElement.appendChild(playBtn);
 
+    // Scoreboard-knapp
+    const scoreboardBtn = document.createElement('button');
+    scoreboardBtn.textContent = 'Topplista';
+    scoreboardBtn.id = 'scoreboard-btn';
+    scoreboardBtn.addEventListener('click', showScoreboard);
+    menuElement.appendChild(scoreboardBtn);
+
     // Lägger till menyn
-    document.body.appendChild(menuElement);
+    const footer = document.querySelector('footer');
+    if (footer) {
+        document.body.insertBefore(menuElement, footer);
+    } else {
+        document.body.appendChild(menuElement);
+    }
 }
 
 function updateUI() {
@@ -94,9 +108,3 @@ export function hideMenu() {
     }
 }
 
-// Visar hur menyn används
-createMenu(function (mode) {
-    console.log("Startar spelet i läge:", mode);
-
-    // startGame(mode);
-});

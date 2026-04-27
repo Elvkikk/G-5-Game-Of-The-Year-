@@ -1,4 +1,5 @@
 import { createMenu } from './game-preview.ts';
+import '../scss/login.scss';
 
 const logindiv = document.createElement('div');
 logindiv.className = 'login-div';
@@ -8,6 +9,7 @@ loginTitle.textContent = 'Logga in på ditt konto';
 loginTitle.className = 'login-title';
 
 const loginForm = document.createElement('form');
+loginForm.className = 'login-form';
 loginForm.id = 'login-form';
 
 const usernameLabel = document.createElement('label');
@@ -15,17 +17,24 @@ usernameLabel.htmlFor = 'login-username';
 usernameLabel.textContent = 'Användarnamn:';
 
 const usernameInput = document.createElement('input');
+usernameInput.className = 'login-username';
 usernameInput.type = 'text';
 usernameInput.id = 'login-username';
 usernameInput.name = 'username';
 usernameInput.required = true;
 
 const submitButton = document.createElement('button');
+submitButton.className = 'login-submit-btn';
 submitButton.type = 'button';
 submitButton.id = 'login-submit-btn';
 submitButton.textContent = 'Logga in';
 
-document.body.appendChild(logindiv);
+const footer = document.querySelector('footer');
+if (footer) {
+  document.body.insertBefore(logindiv, footer);
+} else {
+  document.body.appendChild(logindiv);
+}
 logindiv.appendChild(loginTitle);
 logindiv.appendChild(loginForm);
 loginForm.appendChild(usernameLabel);

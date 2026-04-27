@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": "R-S5XA2Hfe0",
+      "username": "elvkikk",
+      "loggedInAt": "27/04/2026, 09:35:25"
+    },
+    {
+      "id": "Hnk5gGVGBcg",
+      "username": "elvkikk",
+      "loggedInAt": "27/04/2026, 09:37:41"
+    },
+    {
+      "id": "DP6AZUZPv8M",
+      "username": "elvkikk",
+      "loggedInAt": "27/04/2026, 09:38:59"
+    },
+    {
+      "id": "DIq6iMN89Dc",
+      "username": "elvkikk",
+      "loggedInAt": "27/04/2026, 09:42:40"
+    },
+    {
+      "id": "8EDoTJndkUE",
+      "username": "elvkikk",
+      "loggedInAt": "27/04/2026, 09:57:45"
+    }
+  ],
+  "scores": [],
+  "$schema": "./node_modules/json-server/schema.json"
+}
