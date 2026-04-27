@@ -1,6 +1,7 @@
 import type { GameConfig } from "./declarations";
 import { GAME_CONFIGS } from "./game-modes";
 import { showScoreboard } from "./scoreboard";
+import '../scss/game-preview.scss';
 import '../scss/game-score.scss';
 
 let selectedMode = null as keyof typeof GAME_CONFIGS | null;

@@ -1,0 +1,112 @@
+#menu {
+	width: min(92vw, 720px);
+	margin: clamp(40px, 8vh, 88px) auto;
+	padding: clamp(28px, 4vw, 42px);
+	display: grid;
+	gap: 18px;
+	border: 1px solid rgba(255, 255, 255, 0.28);
+	border-radius: 24px;
+	background:
+		linear-gradient(145deg, rgba(14, 28, 50, 0.82), rgba(8, 52, 78, 0.7)),
+		rgba(10, 18, 29, 0.68);
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	color: #f4f7fb;
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2rem, 5vw, 3.6rem);
+		line-height: 0.95;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		text-align: center;
+		text-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+	}
+}
+
+#mode-select {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 14px;
+}
+
+#mode-select button,
+#play-btn,
+#scoreboard-btn {
+	min-height: 58px;
+	padding: 14px 18px;
+	border: 1px solid transparent;
+	border-radius: 18px;
+	font: inherit;
+	font-size: 0.98rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	transition:
+		transform 0.18s ease,
+		box-shadow 0.18s ease,
+		border-color 0.18s ease,
+		background-color 0.18s ease,
+		color 0.18s ease;
+}
+
+#mode-select button {
+	background: rgba(255, 255, 255, 0.1);
+	color: #f4f7fb;
+	border-color: rgba(255, 255, 255, 0.16);
+
+	&:hover {
+		transform: translateY(-2px);
+		border-color: rgba(129, 203, 255, 0.55);
+		box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+	}
+
+	&.selected {
+		background: linear-gradient(135deg, #ffd166 0%, #ff8c42 100%);
+		color: #102033;
+		border-color: rgba(255, 255, 255, 0.32);
+		box-shadow: 0 14px 28px rgba(255, 140, 66, 0.32);
+	}
+}
+
+#play-btn {
+	background: linear-gradient(135deg, #3ddc97 0%, #1e88e5 100%);
+	color: #08111d;
+	box-shadow: 0 14px 28px rgba(30, 136, 229, 0.28);
+
+	&:hover:not(:disabled) {
+		transform: translateY(-2px);
+		box-shadow: 0 18px 32px rgba(30, 136, 229, 0.36);
+	}
+
+	&:disabled {
+		cursor: not-allowed;
+		background: rgba(255, 255, 255, 0.12);
+		color: rgba(244, 247, 251, 0.55);
+		box-shadow: none;
+	}
+}
+
+#scoreboard-btn {
+	background: rgba(255, 255, 255, 0.08);
+	color: #f4f7fb;
+	border-color: rgba(255, 255, 255, 0.24);
+
+	&:hover {
+		transform: translateY(-2px);
+		background: rgba(255, 255, 255, 0.15);
+		box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+	}
+}
+
+@media (max-width: 720px) {
+	#menu {
+		width: min(94vw, 520px);
+		padding: 24px 18px;
+	}
+
+	#mode-select {
+		grid-template-columns: 1fr;
+	}
+}

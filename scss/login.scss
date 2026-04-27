@@ -12,7 +12,7 @@ body {
 
 header {
   width: 100%;
-  height: clamp(48px, 8vw, 82px);
+  height: clamp(36px, 8vw, 72px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -44,6 +44,7 @@ header {
   display: flex;
   flex-direction: column;
   align-items: center;
+  opacity: 0.9;
   transform: translateY(200px);
 }
 
@@ -63,7 +64,10 @@ header {
   padding: 8px;
   font-size: 16px;
   border: 1px solid #ccc;
-  border-radius: 4px;
+  border-radius: 5px;
+  background: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
+
   &:focus {
     border-color: #007BFF;
     outline: none;
@@ -71,15 +75,19 @@ header {
   }
 
   &:active {
+    border-radius: 5px;
     border-color: #0056b3;
+    background: #fff;
     transform: translateY(1px);
     box-shadow: 0 2px 4px rgba(0, 86, 179, 0.2);
   }
 
   &:hover {
-    border-radius: 4px;
+    border-radius: 5px;
     border: 1px solid transparent;
-    border-image: linear-gradient(135deg, #dd2267 0%, #16ce5a 50%, #0027b3 100%) 1;
+    background:
+      linear-gradient(#fff, #fff) padding-box,
+      linear-gradient(135deg, #dd2267 0%, #16ce5a 50%, #0027b3 100%) border-box;
     box-shadow: 0 4px 8px rgba(0, 123, 255, 0.1);
     transform: translateY(-1px);
   }
@@ -91,7 +99,7 @@ header {
   background: linear-gradient(135deg, #dd2267 0%, #16ce5a 50%, #0027b3 100%);
   color: white;
   border: none;
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
   transition: background-color 0.3s, transform 0.1s, box-shadow 0.3s;
 
@@ -110,7 +118,7 @@ header {
 footer {
   align-self: stretch;
   margin-top: auto;
-  height: clamp(60px, 9vw, 90px);
+  height: clamp(48px, 8vw, 72px);
   overflow: hidden;
   width: 100%;
 }
