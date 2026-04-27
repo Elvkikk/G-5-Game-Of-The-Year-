@@ -1,4 +1,4 @@
-import type { GameConfig } from "./declarations.d";
+import type { GameConfig } from "./declarations";
 
 const standardDiceSides = [1, 2, 3, 4, 5, 6];
 const specialDiceSides = [1, 3, 6, -1, -3, -6];

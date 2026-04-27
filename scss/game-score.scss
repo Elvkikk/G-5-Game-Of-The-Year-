@@ -1,0 +1,114 @@
+.scoreboard-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.scoreboard-panel {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  padding: 28px 32px;
+  width: clamp(320px, 90vw, 640px);
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.scoreboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.scoreboard-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.scoreboard-close-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #555;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.08);
+  }
+}
+
+.scoreboard-table-wrapper {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.scoreboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 2px solid #ddd;
+    font-weight: 600;
+    color: #333;
+  }
+
+  td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+  }
+
+  tr.rank-gold td {
+    background: rgba(255, 215, 0, 0.18);
+    font-weight: 700;
+  }
+
+  tr.rank-silver td {
+    background: rgba(192, 192, 192, 0.18);
+    font-weight: 600;
+  }
+
+  tr.rank-bronze td {
+    background: rgba(205, 127, 50, 0.15);
+  }
+
+  tbody tr:hover td {
+    background: rgba(0, 123, 255, 0.06);
+  }
+}
+
+.scoreboard-empty {
+  text-align: center;
+  color: #888;
+  margin-top: 24px;
+}
+
+#scoreboard-btn {
+  margin-top: 8px;
+  padding: 10px 20px;
+  font-size: 0.95rem;
+  background: rgba(0, 123, 255, 0.12);
+  color: #007bff;
+  border: 1px solid #007bff;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: #007bff;
+    color: #fff;
+  }
+}

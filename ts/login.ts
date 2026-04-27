@@ -1,105 +1,90 @@
-// Dynamically create a login and register view
-
+import { createMenu } from './game-preview.ts';
 import '../scss/login.scss';
-import { setupRegisterForm } from './local-storage.ts';
 
-function showGreetingView() {
-  document.querySelector('.greeting-div')?.setAttribute('style', 'display: flex;');
-  document.querySelector('.register-or-login-div')?.setAttribute('style', 'display: flex;');
-  document.querySelector('.register-form-div')?.setAttribute('style', 'display: none;');
-  document.querySelector('.login-form-div')?.setAttribute('style', 'display: none;');
+const logindiv = document.createElement('div');
+logindiv.className = 'login-div';
+
+const loginTitle = document.createElement('h2');
+loginTitle.textContent = 'Logga in på ditt konto';
+loginTitle.className = 'login-title';
+
+const loginForm = document.createElement('form');
+loginForm.className = 'login-form';
+loginForm.id = 'login-form';
+
+const usernameLabel = document.createElement('label');
+usernameLabel.htmlFor = 'login-username';
+usernameLabel.textContent = 'Användarnamn:';
+
+const usernameInput = document.createElement('input');
+usernameInput.className = 'login-username';
+usernameInput.type = 'text';
+usernameInput.id = 'login-username';
+usernameInput.name = 'username';
+usernameInput.required = true;
+
+const submitButton = document.createElement('button');
+submitButton.className = 'login-submit-btn';
+submitButton.type = 'button';
+submitButton.id = 'login-submit-btn';
+submitButton.textContent = 'Logga in';
+
+const footer = document.querySelector('footer');
+if (footer) {
+  document.body.insertBefore(logindiv, footer);
+} else {
+  document.body.appendChild(logindiv);
 }
+logindiv.appendChild(loginTitle);
+logindiv.appendChild(loginForm);
+loginForm.appendChild(usernameLabel);
+loginForm.appendChild(usernameInput);
+loginForm.appendChild(submitButton);
 
-function registerBtn() {
-  document.getElementById('registerButton')?.addEventListener('click', () => {
-    registerDivBefore.replaceWith(registerDivAfter);
-    setupRegisterForm();
-    registerDivAfter.style.transform = 'rotateY(90deg)';
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        registerDivAfter.style.transform = 'rotateY(0deg)';
-      });
-    });
-  });
-}
+function saveUsernameToDb(username: string): void {
+  const trimmed = username.trim();
 
-function showLoginFormView() {
-  document.querySelector('.greeting-div')?.setAttribute('style', 'display: none;');
-  document.querySelector('.register-or-login-div')?.setAttribute('style', 'display: none;');
-  document.querySelector('.login-form-div')?.setAttribute('style', 'display: flex;');
-}
-
-
-function registerBtn() {
-  document.querySelector('#register-button')?.addEventListener('click', () => {
-    showRegisterFormView();
-  });
-}
-
-
-function loginBtn() {
-  document.querySelector('#login-button')?.addEventListener('click', () => {
-    showLoginFormView();
-  });
-}
-
-// Go back button
-function backBtnRegisterForm() {
-  const backBtnRegisterForm = document.querySelector('#register-form-back-btn');
-  backBtnRegisterForm?.addEventListener('click', () => {
-    showGreetingView();
-  });
-}
-
-function backBtnloginForm () {
-  const backBtnLoginForm = document.querySelector('#login-back-btn');
-  backBtnLoginForm?.addEventListener('click', () => {
-    showGreetingView();
-});
-}
-
-function setupLoginForm() {
-  const loginForm = document.querySelector('#login-form') as HTMLFormElement | null;
-  if (!loginForm) return;
-
-  loginForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-
-    const username = (document.getElementById('username') as HTMLInputElement | null)?.value.trim() ?? '';
-    const password = (document.getElementById('password') as HTMLInputElement | null)?.value ?? '';
-
-    const ok = isLoggedIn(username, password);
-    if (!ok) {
-      alert('Fel anvandarnamn eller losenord.');
-    }
-  });
-}
-
-setupRegisterForm();
-registerBtn();
-loginBtn();
-backBtnRegisterForm();
-backBtnloginForm();
-setupLoginForm();
-showGreetingView();
-
-export function isLoggedIn(username: string, password: string): boolean { 
-  const users = JSON.parse(localStorage.getItem('users') || '[]') as Array<{ username: string; password: string }>;
-  const match = users.some((u) => u.username === username && u.password === password);
-
-  if (match) {
-    window.location.hash = 'mode-easy';
-    return true;
+  if (!trimmed) {
+    alert('Användarnamn kan inte vara tomt eller ett blanksteg.');
+    return;
   }
 
-  return false;
+  const entry = {
+    id: crypto.randomUUID(),
+    username: trimmed,
+    loggedInAt: new Date().toLocaleString(),
+  };
+
+  fetch('http://localhost:3001/users', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(entry),
+  })
+    .then(() => {
+      goToGamePreview(trimmed);
+    })
+    .catch(() => {
+      console.warn('json-server inte tillgänglig.');
+      goToGamePreview(trimmed);
+    });
 }
 
+function goToGamePreview(username: string): void {
+  logindiv.style.display = 'none';
+  createMenu(function (config) {
+    console.log(`${username} startar spelet i läge:`, config);
+  });
+}
 
-const registerForm = document.getElementById('registerForm') as HTMLFormElement;
-registerForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
+// Action 1: Enter-tangenten i inputfältet
+usernameInput.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    saveUsernameToDb(usernameInput.value);
+  }
 });
 
-
-
+// Action 2: Klick på submit-knappen
+submitButton.addEventListener('click', function () {
+  saveUsernameToDb(usernameInput.value);
+});
