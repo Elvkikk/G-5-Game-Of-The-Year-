@@ -1,5 +1,7 @@
-import type { GameConfig } from "./declarations.d";
+import type { GameConfig } from "./declarations.d.ts";
 import { rollAll, MODE_WIN_TARGET } from "./game-score.ts";
+
+
 
 export const GAME_CONFIGS: Record<string, GameConfig> = {
   easy: {
