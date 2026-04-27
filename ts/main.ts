@@ -1,9 +1,9 @@
 import './login.ts';
 import './local-storage.ts';
-import { initEasyModeDiceRoll } from './mode-easy.ts';
+import { initEasyModeDiceRoll } from './game-preview.ts';
 
 function renderRoute() {
-	const inEasyMode = window.location.hash === '#mode-easy';
+	const inEasyMode = window.location.hash === '#game-preview';
 	const loginContainer = document.querySelector('.register-and-login-div-container') as HTMLElement | null;
 
 	if (inEasyMode) {
