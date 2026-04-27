@@ -19,8 +19,8 @@ export const GAME_CONFIGS: Record<string, GameConfig> = {
     rollDice: () => rollAll('normal'),
   },
   hard: {
-    mode: "hard",
-    label: "Svår — mål 50, special tärningar",
+    mode: "double",
+    label: "Svår — mål 50",
     diceCount: 2,
     targetScore: MODE_WIN_TARGET.hard,
     rollDice: () => rollAll('hard'),
