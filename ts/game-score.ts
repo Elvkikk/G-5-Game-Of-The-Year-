@@ -89,6 +89,14 @@ const HardmodeDice = {
   side6: -6,
 };
 
+export interface GameConfig {
+  mode: string;
+  label: string;
+  diceCount: number;
+  targetScore: number;
+  rollDice:    () => number[];
+}
+
 
 export const DICE_COUNT  = 2 as const;
 export const DICE_SIDES  = 6 as const;
