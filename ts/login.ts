@@ -71,9 +71,7 @@ function saveUsernameToDb(username: string): void {
 
 function goToGamePreview(username: string): void {
   logindiv.style.display = 'none';
-  createMenu(function (config) {
-    console.log(`${username} startar spelet i läge:`, config);
-  });
+  createMenu(username, function (config) {});
 }
 
 // Action 1: Enter-tangenten i inputfältet
