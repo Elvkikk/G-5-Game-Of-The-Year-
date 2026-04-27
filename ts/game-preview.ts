@@ -1,4 +1,4 @@
-import type { GameConfig } from "./declarations";
+import type { GameConfig } from "./declarations.";
 import { GAME_CONFIGS } from "./game-modes";
 import { showScoreboard } from "./scoreboard";
 import '../scss/game-score.scss';
