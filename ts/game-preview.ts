@@ -1,13 +1,15 @@
-import type { GameConfig } from "./declarations";
+import type { GameConfig } from "./game-score.ts";
 import { GAME_CONFIGS } from "./game-modes";
 import { showScoreboard } from "./scoreboard";
+import '../scss/game-preview.scss';
 import '../scss/game-score.scss';
+import '../scss/game-preview.scss';
 
 let selectedMode = null as keyof typeof GAME_CONFIGS | null;
 let menuElement: HTMLDivElement | null = null;
 
 
-export function createMenu(onStart: { (config: GameConfig): void }) {
+export function createMenu(username: string, onStart: { (config: GameConfig): void }) {
     menuElement = document.createElement("div");
     menuElement.id = "menu";
 
@@ -55,8 +57,9 @@ export function createMenu(onStart: { (config: GameConfig): void }) {
     playBtn.addEventListener("click", function() {
         if (selectedMode !== null) {
             const config = GAME_CONFIGS[selectedMode];
+            hideMenu();
+            createGameView(username, config);
             onStart(config);
-            hideMenu;
         }
     });
 
@@ -108,3 +111,82 @@ export function hideMenu() {
     }
 }
 
+export function createGameView(username: string ,config: GameConfig):void{
+
+    const gameDiv = document.createElement("div");
+    gameDiv.id = "game-view";
+
+    const title = document.createElement("h1");
+    title.className = "game-title";
+    title.textContent = 'Game of the year';
+    gameDiv.appendChild(title);
+    
+    const gameArea = document.createElement("div");
+    gameArea.id = "game-area";
+
+    const p1Card = document.createElement("div");
+    p1Card.className = "player-card";
+
+    const p1Score = document.createElement("div");
+    p1Score.className = "score-number";
+    p1Score.textContent = "0";
+    p1Card.appendChild(p1Score);
+
+    const diceContainer = document.createElement("div");
+    diceContainer.id = "dice-container";
+
+    const rollBtn = document.createElement("button");
+    rollBtn.className = "roll-btn";
+    rollBtn.textContent = "Rolla tärningarna";
+
+    const p2Card = document.createElement("div");
+    p2Card.className = "player-card";
+
+    const p2Score = document.createElement("div");
+    p2Score.className = "score-number";
+    p2Score.textContent = "0";
+    p2Card.appendChild(p2Score);
+
+    gameArea.appendChild(p1Card);
+    gameArea.appendChild(diceContainer);
+    gameArea.appendChild(p2Card);
+    gameDiv.appendChild(gameArea);
+    gameDiv.appendChild(rollBtn);
+
+    const footer = document.querySelector('footer');
+    if (footer) {
+        document.body.insertBefore(gameDiv, footer);
+    } else {
+        document.body.appendChild(gameDiv);
+    }
+
+    const p1Lable = document.createElement("button")
+    p1Lable.className = "player-label1";
+    p1Lable.textContent = username;
+    p1Lable.disabled = true;
+    p1Card.appendChild(p1Lable);
+
+    const p2Lable = document.createElement("button")
+    p2Lable.className = "player-label2";
+    p2Lable.textContent = "spelare 2";
+    p2Lable.disabled = true;
+    p2Card.appendChild(p2Lable);
+
+    const msg1 = document.createElement("p");
+    msg1.className = "game-msg";
+    gameDiv.appendChild(msg1);
+
+    rollBtn.addEventListener("click", function() {
+        const dice = config.rollDice();
+
+        diceContainer.replaceChildren();
+        dice.forEach(function(value) {
+            const die = document.createElement("div");
+            die.className = "die-face";
+            die.textContent = String(value);
+            diceContainer.appendChild(die);
+    });
+    
+    msg1.textContent = `Du slog ${dice[0]} och ${dice[1]}`;
+    });
+}
