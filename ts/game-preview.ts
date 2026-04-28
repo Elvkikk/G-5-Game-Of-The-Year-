@@ -1,6 +1,7 @@
 import type { GameConfig } from "./game-score.ts";
 import { GAME_CONFIGS } from "./game-modes";
 import { showScoreboard } from "./scoreboard";
+import '../scss/game-preview.scss';
 import '../scss/game-score.scss';
 import '../scss/game-preview.scss';
 
