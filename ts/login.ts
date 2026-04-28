@@ -29,6 +29,8 @@ submitButton.type = 'button';
 submitButton.id = 'login-submit-btn';
 submitButton.textContent = 'Logga in';
 
+let isSavingUser = false;
+
 const footer = document.querySelector('footer');
 if (footer) {
   document.body.insertBefore(logindiv, footer);
@@ -41,7 +43,7 @@ loginForm.appendChild(usernameLabel);
 loginForm.appendChild(usernameInput);
 loginForm.appendChild(submitButton);
 
-function saveUsernameToDb(username: string): void {
+async function saveUsernameToDb(username: string): Promise<void> {
   const trimmed = username.trim();
 
   if (!trimmed) {
@@ -49,24 +51,52 @@ function saveUsernameToDb(username: string): void {
     return;
   }
 
+  if (isSavingUser) {
+    return;
+  }
+
+  isSavingUser = true;
+  submitButton.disabled = true;
+
   const entry = {
     id: crypto.randomUUID(),
     username: trimmed,
     loggedInAt: new Date().toLocaleString(),
   };
 
-  fetch('http://localhost:3001/users', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(entry),
-  })
-    .then(() => {
-      goToGamePreview(trimmed);
-    })
-    .catch(() => {
-      console.warn('json-server inte tillgänglig.');
-      goToGamePreview(trimmed);
+  try {
+    const existingRes = await fetch(`http://localhost:3001/users?username=${encodeURIComponent(trimmed)}`);
+
+    if (existingRes.ok) {
+      const existingUsers = (await existingRes.json()) as Array<{ id: string; username: string }>;
+      const existingUser = existingUsers.find((user) => user.username.toLowerCase() === trimmed.toLowerCase());
+
+      if (existingUser) {
+        await fetch(`http://localhost:3001/users/${existingUser.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ loggedInAt: entry.loggedInAt }),
+        });
+
+        goToGamePreview(trimmed);
+        return;
+      }
+    }
+
+    await fetch('http://localhost:3001/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry),
     });
+
+    goToGamePreview(trimmed);
+  } catch {
+    console.warn('json-server inte tillgänglig.');
+    goToGamePreview(trimmed);
+  } finally {
+    isSavingUser = false;
+    submitButton.disabled = false;
+  }
 }
 
 function goToGamePreview(username: string): void {
@@ -78,7 +108,7 @@ function goToGamePreview(username: string): void {
 
 // Action 1: Enter-tangenten i inputfältet
 usernameInput.addEventListener('keydown', function (event) {
-  if (event.key === 'Enter') {
+  if (event.key === 'Enter' && !event.repeat) { 
     event.preventDefault();
     saveUsernameToDb(usernameInput.value);
   }
