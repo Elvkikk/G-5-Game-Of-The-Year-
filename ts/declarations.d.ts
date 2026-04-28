@@ -3,7 +3,7 @@ export interface GameConfig {
 	label: string;
 	diceCount: number;
 	targetScore: number;
-	rollDice: () => number;
+	rollDice: () => number [];
 }
 
 declare module '*.scss';

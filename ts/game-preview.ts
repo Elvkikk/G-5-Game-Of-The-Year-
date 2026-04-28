@@ -1,9 +1,10 @@
-import type { GameConfig } from "./game-score.ts";
+import { calcScore, applyScoreResult } from "./game-score.ts";
+import type { Player } from "./game-score.ts";
+import type { GameConfig } from "./declarations.d.ts";
 import { GAME_CONFIGS } from "./game-modes";
 import { showScoreboard } from "./scoreboard";
 import '../scss/game-preview.scss';
 import '../scss/game-score.scss';
-import '../scss/game-preview.scss';
 
 let selectedMode = null as keyof typeof GAME_CONFIGS | null;
 let menuElement: HTMLDivElement | null = null;
@@ -22,28 +23,28 @@ export function createMenu(username: string, onStart: { (config: GameConfig): vo
     const modeContainer = document.createElement("div");
     modeContainer.id = "mode-select";
 
-    const standard25Btn = document.createElement("button");
-    standard25Btn.textContent = "Standard 25";
-    standard25Btn.addEventListener("click", function() {
-        selectedMode = "standard25";
+    const standard30Btn = document.createElement("button");
+    standard30Btn.textContent = "Standard 30";
+    standard30Btn.addEventListener("click", function() {
+        selectedMode = "standard";
         updateUI();
     });
 
     const standard50Btn = document.createElement("button");
     standard50Btn.textContent = "Standard 50";
     standard50Btn.addEventListener("click", function() {
-        selectedMode = "standard50";
+        selectedMode = "normal";    // was "standard50"
         updateUI();
     });
 
     const doubleBtn = document.createElement("button");
-    doubleBtn.textContent = "Dubbel";
+    doubleBtn.textContent = "Double";
     doubleBtn.addEventListener("click", function() {
-        selectedMode = "double";
+        selectedMode = "hard";      // was "double"
         updateUI();
     });
 
-    modeContainer.appendChild(standard25Btn);
+    modeContainer.appendChild(standard30Btn);
     modeContainer.appendChild(standard50Btn);
     modeContainer.appendChild(doubleBtn);
     menuElement.appendChild(modeContainer);
@@ -94,13 +95,11 @@ function updateUI() {
         btn.classList.remove("selected");
     });
 
-    if (selectedMode === "standard25") {
+    if (selectedMode === "standard") {
         buttons[0].classList.add("selected");
-    } 
-    else if (selectedMode === "standard50") {
+    } else if (selectedMode === "normal") {
         buttons[1].classList.add("selected");
-    }
-    else if (selectedMode === "double") {
+    } else if (selectedMode === "hard") {
         buttons[2].classList.add("selected");
     }
 }
@@ -111,7 +110,14 @@ export function hideMenu() {
     }
 }
 
-export function createGameView(username: string ,config: GameConfig):void{
+export function createGameView(username: string, config: GameConfig): void {
+
+    // State — must be declared first
+    let players: [Player, Player] = [
+        { id: 1, name: username,    type: 'human', score: 0, pairStreak: 0, totalRolls: 0, rollHistory: [] },
+        { id: 2, name: 'spelare 2', type: 'human', score: 0, pairStreak: 0, totalRolls: 0, rollHistory: [] },
+    ];
+    let currentPlayerIndex = 0;
 
     const gameDiv = document.createElement("div");
     gameDiv.id = "game-view";
@@ -120,7 +126,7 @@ export function createGameView(username: string ,config: GameConfig):void{
     title.className = "game-title";
     title.textContent = 'Game of the year';
     gameDiv.appendChild(title);
-    
+
     const gameArea = document.createElement("div");
     gameArea.id = "game-area";
 
@@ -147,11 +153,27 @@ export function createGameView(username: string ,config: GameConfig):void{
     p2Score.textContent = "0";
     p2Card.appendChild(p2Score);
 
+    const p1Label = document.createElement("button");
+    p1Label.className = "player-label1";
+    p1Label.textContent = username;
+    p1Label.disabled = true;
+    p1Card.appendChild(p1Label);
+
+    const p2Label = document.createElement("button");
+    p2Label.className = "player-label2";
+    p2Label.textContent = "spelare 2";
+    p2Label.disabled = true;
+    p2Card.appendChild(p2Label);
+
+    const msg1 = document.createElement("p");
+    msg1.className = "game-msg";
+
     gameArea.appendChild(p1Card);
     gameArea.appendChild(diceContainer);
     gameArea.appendChild(p2Card);
     gameDiv.appendChild(gameArea);
     gameDiv.appendChild(rollBtn);
+    gameDiv.appendChild(msg1);
 
     const footer = document.querySelector('footer');
     if (footer) {
@@ -160,24 +182,12 @@ export function createGameView(username: string ,config: GameConfig):void{
         document.body.appendChild(gameDiv);
     }
 
-    const p1Lable = document.createElement("button")
-    p1Lable.className = "player-label1";
-    p1Lable.textContent = username;
-    p1Lable.disabled = true;
-    p1Card.appendChild(p1Lable);
-
-    const p2Lable = document.createElement("button")
-    p2Lable.className = "player-label2";
-    p2Lable.textContent = "spelare 2";
-    p2Lable.disabled = true;
-    p2Card.appendChild(p2Lable);
-
-    const msg1 = document.createElement("p");
-    msg1.className = "game-msg";
-    gameDiv.appendChild(msg1);
-
     rollBtn.addEventListener("click", function() {
-        const dice = config.rollDice();
+        const dice   = config.rollDice();
+        const player = players[currentPlayerIndex];
+        const result = calcScore(dice, player.score, player.pairStreak, config.targetScore);
+
+        players[currentPlayerIndex] = applyScoreResult(player, dice, result, 0);
 
         diceContainer.replaceChildren();
         dice.forEach(function(value) {
@@ -185,8 +195,18 @@ export function createGameView(username: string ,config: GameConfig):void{
             die.className = "die-face";
             die.textContent = String(value);
             diceContainer.appendChild(die);
-    });
-    
-    msg1.textContent = `Du slog ${dice[0]} och ${dice[1]}`;
+        });
+
+        p1Score.textContent = String(players[0].score);
+        p2Score.textContent = String(players[1].score);
+        msg1.textContent = result.description;
+
+        if (players[currentPlayerIndex].score >= config.targetScore) {
+            msg1.textContent = `${players[currentPlayerIndex].name} vinner! 🎉`;
+            rollBtn.disabled = true;
+            return;
+        }
+
+        currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
     });
 }
