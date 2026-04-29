@@ -18,7 +18,7 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
 
     // Titel
     const title = document.createElement("h1");
-    title.textContent = "Dice Game";
+    title.textContent = "Tärningarna är kastad";
     menuElement.appendChild(title);
 
     // Mode-knappar
@@ -53,7 +53,7 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
 
     // Play-knapp
     const playBtn = document.createElement("button");
-    playBtn.textContent = "Play";
+    playBtn.textContent = "Spela";
     playBtn.id = "play-btn";
     playBtn.disabled = true;
 
@@ -132,7 +132,8 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
 
     const title = document.createElement("h1");
     title.className = "game-title";
-    title.textContent = 'Game of the year';
+    title.textContent = `Först till ${config.targetScore}`;
+    document.title = title.textContent;
     gameDiv.appendChild(title);
 
     const gameArea = document.createElement("div");
@@ -188,6 +189,7 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
     backBtn.id = "back-to-menu-btn";
     backBtn.addEventListener("click", function() {
         gameDiv.remove();
+        document.title = "Tärningarna är kastad";
         showMenu();
     });
     gameDiv.appendChild(backBtn);
