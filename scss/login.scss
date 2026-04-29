@@ -4,15 +4,14 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 24px 0 0;
   box-sizing: border-box;
-  background: url('img/wp12230840.jpg') no-repeat center center fixed;
+  background: url('img/1xjQkp3.jpg') no-repeat center center fixed;
   background-size: cover;
 }
 
 header {
   width: 100%;
-  height: clamp(36px, 8vw, 72px);
+  height: clamp(60px, 10vw, 100px);
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -34,7 +33,6 @@ header {
   }
 }
 
-
 .login-div {
   background-color: rgba(255, 255, 255, 0.8);
   padding: 24px;
@@ -45,7 +43,7 @@ header {
   flex-direction: column;
   align-items: center;
   opacity: 0.9;
-  transform: translateY(200px);
+  margin-top: clamp(40px, 10vh, 100px);
 }
 
 .login-title {
@@ -118,7 +116,7 @@ header {
 footer {
   align-self: stretch;
   margin-top: auto;
-  height: clamp(48px, 8vw, 72px);
+  height: clamp(60px, 10vw, 100px);
   overflow: hidden;
   width: 100%;
 }
