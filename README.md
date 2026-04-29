@@ -21,6 +21,15 @@ Depenedcies
 ```
 npm install
 ```
+För att få både server och hemsidan att funka på en och samma command vi jobbat med `concurrently` ett sätt för npm att köra flera kommander samtidig
+
+Global eller lokalt 
+```
+npm i -g concurrently
+```
+```
+npm i -D concurrently
+```
 Komma igång med både server och hemsidan 
 
 ```
