@@ -4,6 +4,8 @@ export type GameStatus    = 'lobby' | 'playing' | 'gameover';
 export type RollEventType = 'normal' | 'pair' | 'bonus' | 'reset' | 'win' | 'reroll';
 
 
+
+
 export interface DiceConfig {
   count: 2;
   sides: 6;
