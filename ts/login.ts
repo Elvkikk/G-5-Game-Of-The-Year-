@@ -1,6 +1,11 @@
 import { createMenu } from './game-preview.ts';
 import '../scss/login.scss';
 
+interface LoggedInUser {
+  id: string;
+  username: string;
+}
+
 const logindiv = document.createElement('div');
 logindiv.className = 'login-div';
 
@@ -29,6 +34,8 @@ submitButton.type = 'button';
 submitButton.id = 'login-submit-btn';
 submitButton.textContent = 'Logga in';
 
+let isSavingUser = false;
+
 const footer = document.querySelector('footer');
 if (footer) {
   document.body.insertBefore(logindiv, footer);
@@ -41,7 +48,7 @@ loginForm.appendChild(usernameLabel);
 loginForm.appendChild(usernameInput);
 loginForm.appendChild(submitButton);
 
-function saveUsernameToDb(username: string): void {
+async function saveUsernameToDb(username: string): Promise<void> {
   const trimmed = username.trim();
 
   if (!trimmed) {
@@ -49,36 +56,65 @@ function saveUsernameToDb(username: string): void {
     return;
   }
 
-  const entry = {
-    id: crypto.randomUUID(),
-    username: trimmed,
-    loggedInAt: new Date().toLocaleString(),
-  };
+  if (isSavingUser) {
+    return;
+  }
 
-  fetch('http://localhost:3001/users', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(entry),
-  })
-    .then(() => {
-      goToGamePreview(trimmed);
-    })
-    .catch(() => {
-      console.warn('json-server inte tillgänglig.');
-      goToGamePreview(trimmed);
+  isSavingUser = true;
+  submitButton.disabled = true;
+
+  try {
+    const loggedInAt = new Date().toLocaleString();
+    const existingRes = await fetch('http://localhost:3001/users');
+
+    if (existingRes.ok) {
+      const existingUsers = (await existingRes.json()) as Array<{ id: string; username: string }>;
+      const existingUser = existingUsers.find((user) => user.username.toLowerCase() === trimmed.toLowerCase());
+
+      if (existingUser) {
+        await fetch(`http://localhost:3001/users/${existingUser.id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ loggedInAt }),
+        });
+
+        goToGamePreview({ id: existingUser.id, username: existingUser.username });
+        return;
+      }
+    }
+
+    const entry = {
+      username: trimmed,
+      loggedInAt,
+      highScore: 0,
+      scores: [],
+    };
+
+    const postResponse = await fetch('http://localhost:3001/users', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(entry),
     });
+    const createdUser = await postResponse.json();
+
+    goToGamePreview({ id: createdUser.id, username: createdUser.username });
+  } catch {
+    console.warn('json-server inte tillgänglig.');
+    goToGamePreview({ id: `local_${crypto.randomUUID()}`, username: trimmed });
+  } finally {
+    isSavingUser = false;
+    submitButton.disabled = false;
+  }
 }
 
-function goToGamePreview(username: string): void {
+function goToGamePreview(user: LoggedInUser): void {
   logindiv.style.display = 'none';
-  createMenu(function (config) {
-    console.log(`${username} startar spelet i läge:`, config);
-  });
+  createMenu(user, function () {});
 }
 
 // Action 1: Enter-tangenten i inputfältet
 usernameInput.addEventListener('keydown', function (event) {
-  if (event.key === 'Enter') {
+  if (event.key === 'Enter' && !event.repeat) { 
     event.preventDefault();
     saveUsernameToDb(usernameInput.value);
   }

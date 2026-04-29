@@ -4,6 +4,8 @@ export type GameStatus    = 'lobby' | 'playing' | 'gameover';
 export type RollEventType = 'normal' | 'pair' | 'bonus' | 'reset' | 'win' | 'reroll';
 
 
+
+
 export interface DiceConfig {
   count: 2;
   sides: 6;
@@ -88,6 +90,14 @@ const HardmodeDice = {
   side5: -3,
   side6: -6,
 };
+
+export interface GameConfig {
+  mode: string;
+  label: string;
+  diceCount: number;
+  targetScore: number;
+  rollDice:    () => number[];
+}
 
 
 export const DICE_COUNT  = 2 as const;
