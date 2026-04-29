@@ -26,7 +26,7 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
     modeContainer.id = "mode-select";
 
     const standard30Btn = document.createElement("button");
-    standard30Btn.textContent = "Standard 30";
+    standard30Btn.textContent = "Easy 30";
     standard30Btn.addEventListener("click", function() {
         selectedMode = "standard";
         updateUI();
@@ -40,7 +40,7 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
     });
 
     const doubleBtn = document.createElement("button");
-    doubleBtn.textContent = "Double";
+    doubleBtn.textContent = "Hard";
     doubleBtn.addEventListener("click", function() {
         selectedMode = "hard";      // was "double"
         updateUI();
