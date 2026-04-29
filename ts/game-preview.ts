@@ -235,4 +235,6 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
 
         currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
     });
+
+    
 }
