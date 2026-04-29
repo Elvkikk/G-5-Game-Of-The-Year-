@@ -1,9 +1,57 @@
-# Group-5-Game-Of-The-Year-
-A simple javascript game powered by typescript framework and scss along with vite 
 
-```cp db.json db.json.local-backup 
-      git restore db.json```
+[
+](https://img.freepik.com/free-photo/view-3d-dice_23-2151045364.jpg)
 
-npm i -D concurrently 
+INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner: npm Nodejs från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
 
-npm i -g concurrently
+```
+npm install git
+```
+För mer information och vägledning besök gärna git officiella hemsidan och läs på referens
+
+```
+https://git-scm.com/
+```
+
+Klona repo
+
+```
+git clone https://github.com/Elvkikk/G-5-Game-Of-The-Year-.git
+```
+Depenedcies
+```
+npm install
+```
+Komma igång med både server och hemsidan 
+
+```
+npm install vite@latest
+```
+
+För att komma igång med vite och typescript
+```
+npm run build
+```
+
+
+REGLER:
+
+Vid par får man minus de poängen tärningarna visar
+Vid par 3 gånger nollställs poängen (*IF sats)
+Vid par då poängen är över 50 så adderas poäng och om man slår par 3 gånger i rad så nollställs poängen
+Vid tryck av tärning visar vems tur det är, border över nästa spelares tur
+Visar näst på tur först till 50 vinner (om numret är över 50 så blir det minus vid slagen)
+Historik på tärningarna de kastat/ poängen de fått
+
+Highscore lista
+Inloggningsformulär
+GameOver screen
+LocalStorage
+WinBonus
+ScoreCount (tärning kast)
+GameMode (antal tärningar/svårighet)
+ReRoll (max 3)
+Vad vi behöver: välkomstsida, blir hälsad välkommen när man loggar in vid konto logga in/registrera mig (utan autentikation) sedan välja nivå av spelet sedan får en förklaring av regler
+
+varje mode har en egen funktion
+koppla mode till varandra
