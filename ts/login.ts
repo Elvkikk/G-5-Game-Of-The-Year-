@@ -1,6 +1,11 @@
 import { createMenu } from './game-preview.ts';
 import '../scss/login.scss';
 
+interface LoggedInUser {
+  id: string;
+  username: string;
+}
+
 const logindiv = document.createElement('div');
 logindiv.className = 'login-div';
 
@@ -58,14 +63,9 @@ async function saveUsernameToDb(username: string): Promise<void> {
   isSavingUser = true;
   submitButton.disabled = true;
 
-  const entry = {
-    id: crypto.randomUUID(),
-    username: trimmed,
-    loggedInAt: new Date().toLocaleString(),
-  };
-
   try {
-    const existingRes = await fetch(`http://localhost:3001/users?username=${encodeURIComponent(trimmed)}`);
+    const loggedInAt = new Date().toLocaleString();
+    const existingRes = await fetch('http://localhost:3001/users');
 
     if (existingRes.ok) {
       const existingUsers = (await existingRes.json()) as Array<{ id: string; username: string }>;
@@ -75,33 +75,41 @@ async function saveUsernameToDb(username: string): Promise<void> {
         await fetch(`http://localhost:3001/users/${existingUser.id}`, {
           method: 'PATCH',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ loggedInAt: entry.loggedInAt }),
+          body: JSON.stringify({ loggedInAt }),
         });
 
-        goToGamePreview(trimmed);
+        goToGamePreview({ id: existingUser.id, username: existingUser.username });
         return;
       }
     }
 
-    await fetch('http://localhost:3001/users', {
+    const entry = {
+      username: trimmed,
+      loggedInAt,
+      highScore: 0,
+      scores: [],
+    };
+
+    const postResponse = await fetch('http://localhost:3001/users', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(entry),
     });
+    const createdUser = await postResponse.json();
 
-    goToGamePreview(trimmed);
+    goToGamePreview({ id: createdUser.id, username: createdUser.username });
   } catch {
     console.warn('json-server inte tillgänglig.');
-    goToGamePreview(trimmed);
+    goToGamePreview({ id: `local_${crypto.randomUUID()}`, username: trimmed });
   } finally {
     isSavingUser = false;
     submitButton.disabled = false;
   }
 }
 
-function goToGamePreview(username: string): void {
+function goToGamePreview(user: LoggedInUser): void {
   logindiv.style.display = 'none';
-  createMenu(username, function (config) {});
+  createMenu(user, function () {});
 }
 
 // Action 1: Enter-tangenten i inputfältet

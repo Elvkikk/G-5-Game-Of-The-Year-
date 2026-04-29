@@ -3,7 +3,7 @@
     {
       "id": "R-S5XA2Hfe0",
       "username": "elvkikk",
-      "loggedInAt": "4/28/2026, 10:05:34 AM"
+      "loggedInAt": "4/29/2026, 7:26:06 AM"
     },
     {
       "id": "Hnk5gGVGBcg",
@@ -89,8 +89,183 @@
       "id": "9PIJ67p1g_o",
       "username": "123",
       "loggedInAt": "28/04/2026, 10:48:31"
+    },
+    {
+      "id": "DNDGH67FHEU",
+      "username": "sandra",
+      "loggedInAt": "4/28/2026, 7:36:36 PM",
+      "highScore": 50,
+      "scores": [
+        {
+          "score": 31,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        },
+        {
+          "score": 35,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        },
+        {
+          "score": 50,
+          "mode": "Standard — mål 50",
+          "date": "2026-04-28"
+        }
+      ]
+    },
+    {
+      "id": "zxKSEdd2ru8",
+      "username": "erik",
+      "loggedInAt": "4/28/2026, 4:03:28 PM",
+      "highScore": 0,
+      "score": []
+    },
+    {
+      "username": "maria",
+      "loggedInAt": "4/28/2026, 4:15:10 PM",
+      "highScore": 38,
+      "scores": [
+        {
+          "score": 38,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        }
+      ],
+      "id": "sOwibR1zUUw"
+    },
+    {
+      "username": "joseph",
+      "loggedInAt": "4/28/2026, 4:34:52 PM",
+      "highScore": 30,
+      "scores": [
+        {
+          "score": 30,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        }
+      ],
+      "id": "DKpt2ugEMPU"
+    },
+    {
+      "username": "lovisa",
+      "loggedInAt": "4/28/2026, 4:39:32 PM",
+      "highScore": 36,
+      "scores": [
+        {
+          "score": 36,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        }
+      ],
+      "id": "pvgaZn5RFZU"
+    },
+    {
+      "username": "terminal",
+      "loggedInAt": "4/28/2026, 4:45:41 PM",
+      "highScore": 32,
+      "scores": [
+        {
+          "score": 32,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        }
+      ],
+      "id": "7bA6RrjRMzk"
+    },
+    {
+      "username": "lorena",
+      "loggedInAt": "4/28/2026, 5:39:16 PM",
+      "highScore": 0,
+      "scores": [],
+      "id": "Safv7RdUXVA"
+    },
+    {
+      "username": "aw   z",
+      "loggedInAt": "4/28/2026, 6:31:21 PM",
+      "highScore": 32,
+      "scores": [
+        {
+          "score": 32,
+          "mode": "standard — mål 30",
+          "date": "2026-04-28"
+        }
+      ],
+      "id": "afIunS1GVsI"
     }
   ],
-  "scores": [],
+  "scores": [
+    {
+      "id": "pdCxPzDwrOE",
+      "userId": "R-S5XA2Hfe0",
+      "username": "elvkikk",
+      "score": 32,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "8OuyDbNzuC4",
+      "userId": "R-S5XA2Hfe0",
+      "username": "elvkikk",
+      "score": 54,
+      "mode": "Standard — mål 50",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "s2BYOiIqpGA",
+      "userId": "R-S5XA2Hfe0",
+      "username": "elvkikk",
+      "score": 33,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "kC604YAt3VE",
+      "userId": "9bfd991a-1f73-4d06-af2b-4185f1047a46",
+      "username": "erik",
+      "score": 32,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "G6nQojeMrAw",
+      "userId": "sOwibR1zUUw",
+      "username": "maria",
+      "score": 38,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "uhlaK5qaDUw",
+      "userId": "DNDGH67FHEU",
+      "username": "sandra",
+      "score": 31,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "btB72czAsGc",
+      "userId": "DKpt2ugEMPU",
+      "username": "joseph",
+      "score": 30,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "userId": "pvgaZn5RFZU",
+      "username": "lovisa",
+      "score": 36,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28",
+      "id": "po7GNZLqO84"
+    },
+    {
+      "userId": "7bA6RrjRMzk",
+      "username": "terminal",
+      "score": 32,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28",
+      "id": "DJz3Fdfo-oc"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

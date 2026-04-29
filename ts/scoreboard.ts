@@ -1,21 +1,17 @@
 export interface ScoreEntry {
-  id:       string;
+  userId:   string;
   username: string;
   score:    number;
   mode:     string;
   date:     string;
 }
 
-const API_URL = 'http://localhost:3001/scores';
+const USERS_URL = 'http://localhost:3001/users';
 
 let scoreboard: HTMLDivElement | null = null;
 
 export function showScoreboard(): void {
-  if (scoreboard) {
-    scoreboard.style.display = 'flex';
-    loadScores();
-    return;
-  }
+  const mountNode = document.getElementById('scoreboard-root') ?? document.body;
 
   scoreboard = document.createElement('div');
   scoreboard.id = 'scoreboard';
@@ -72,7 +68,7 @@ export function showScoreboard(): void {
   panel.appendChild(tableWrapper);
   panel.appendChild(empty);
   scoreboard.appendChild(panel);
-  document.body.appendChild(scoreboard);
+  mountNode.appendChild(scoreboard);
 
   scoreboard.addEventListener('click', function (e) {
     if (e.target === scoreboard) {
@@ -85,7 +81,8 @@ export function showScoreboard(): void {
 
 function hideScoreboard(): void {
   if (scoreboard) {
-    scoreboard.style.display = 'none';
+    scoreboard.remove();
+    scoreboard = null;
   }
 }
 
@@ -98,9 +95,15 @@ function loadScores(): void {
     tbody.removeChild(tbody.firstChild);
   }
 
-  fetch(API_URL)
-    .then(function (res) { return res.json() as Promise<ScoreEntry[]>; })
-    .then(function (entries) {
+  fetch(USERS_URL)
+    .then(function (res) { return res.json() as Promise<Array<{ id: string; username: string; scores?: Array<{ score: number; mode: string; date: string }> }>>; })
+    .then(function (users) {
+      const entries: ScoreEntry[] = [];
+      users.forEach(function (user) {
+        (user.scores ?? []).forEach(function (s) {
+          entries.push({ userId: user.id, username: user.username, score: s.score, mode: s.mode, date: s.date });
+        });
+      });
       const sorted = entries.sort(function (a, b) { return b.score - a.score; });
       renderRows(sorted);
     })
@@ -132,22 +135,31 @@ function loadScores(): void {
   }
 }
 
-export function saveScore(username: string, score: number, mode: string): void {
-  const entry: ScoreEntry = {
-    id:       crypto.randomUUID(),
-    username: username.trim(),
-    score,
-    mode,
-    date:     new Date().toLocaleDateString('sv-SE'),
-  };
+export function saveScore(userId: string, username: string, score: number, mode: string): void {
+  const date = new Date().toLocaleDateString('sv-SE');
+  const entry: ScoreEntry = { userId, username: username.trim(), score, mode, date };
 
-  fetch(API_URL, {
-    method:  'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify(entry),
-  }).catch(function () {
+  if (userId.startsWith('local_')) {
     saveLocalScore(entry);
-  });
+    return;
+  }
+
+  fetch(`${USERS_URL}/${userId}`)
+    .then(function (res) { return res.json() as Promise<{ highScore?: number; scores?: Array<{ score: number; mode: string; date: string }> }>; })
+    .then(function (user) {
+      const newHighScore = Math.max(user.highScore ?? 0, score);
+      const userScores = user.scores ?? [];
+      userScores.push({ score, mode, date });
+
+      return fetch(`${USERS_URL}/${userId}`, {
+        method:  'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ highScore: newHighScore, scores: userScores }),
+      });
+    })
+    .catch(function () {
+      saveLocalScore(entry);
+    });
 }
 
 function saveLocalScore(entry: ScoreEntry): void {
@@ -163,5 +175,3 @@ function loadLocalScores(): ScoreEntry[] {
     return [];
   }
 }
-
-

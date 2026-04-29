@@ -32,8 +32,7 @@
 }
 
 #mode-select button,
-#play-btn,
-#scoreboard-btn {
+#play-btn {
 	min-height: 58px;
 	padding: 14px 18px;
 	border: 1px solid transparent;
@@ -85,18 +84,6 @@
 		background: rgba(255, 255, 255, 0.12);
 		color: rgba(244, 247, 251, 0.55);
 		box-shadow: none;
-	}
-}
-
-#scoreboard-btn {
-	background: rgba(255, 255, 255, 0.08);
-	color: #f4f7fb;
-	border-color: rgba(255, 255, 255, 0.24);
-
-	&:hover {
-		transform: translateY(-2px);
-		background: rgba(255, 255, 255, 0.15);
-		box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
 	}
 }
 

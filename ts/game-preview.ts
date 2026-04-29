@@ -1,16 +1,18 @@
 import { calcScore, applyScoreResult } from "./game-score.ts";
-import type { Player } from "./game-score.ts";
-import type { GameConfig } from "./declarations.d.ts";
-import { GAME_CONFIGS } from "./game-modes";
-import { showScoreboard } from "./scoreboard";
+import type { Player, GameConfig } from "./game-score.ts";
+import { GAME_CONFIGS } from "./game-modes.ts";
+import { showScoreboard, saveScore } from "./scoreboard.ts";
 import '../scss/game-preview.scss';
-import '../scss/game-score.scss';
 
 let selectedMode = null as keyof typeof GAME_CONFIGS | null;
 let menuElement: HTMLDivElement | null = null;
 
+interface LoggedInUser {
+    id: string;
+    username: string;
+}
 
-export function createMenu(username: string, onStart: { (config: GameConfig): void }) {
+export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): void }) {
     menuElement = document.createElement("div");
     menuElement.id = "menu";
 
@@ -59,7 +61,7 @@ export function createMenu(username: string, onStart: { (config: GameConfig): vo
         if (selectedMode !== null) {
             const config = GAME_CONFIGS[selectedMode];
             hideMenu();
-            createGameView(username, config);
+            createGameView(user, config);
             onStart(config);
         }
     });
@@ -110,11 +112,17 @@ export function hideMenu() {
     }
 }
 
-export function createGameView(username: string, config: GameConfig): void {
+export function showMenu() {
+    if (menuElement) {
+        menuElement.style.display = "";
+    }
+}
+
+export function createGameView(user: LoggedInUser, config: GameConfig): void {
 
     // State — must be declared first
     let players: [Player, Player] = [
-        { id: 1, name: username,    type: 'human', score: 0, pairStreak: 0, totalRolls: 0, rollHistory: [] },
+        { id: 1, name: user.username,    type: 'human', score: 0, pairStreak: 0, totalRolls: 0, rollHistory: [] },
         { id: 2, name: 'spelare 2', type: 'human', score: 0, pairStreak: 0, totalRolls: 0, rollHistory: [] },
     ];
     let currentPlayerIndex = 0;
@@ -155,7 +163,7 @@ export function createGameView(username: string, config: GameConfig): void {
 
     const p1Label = document.createElement("button");
     p1Label.className = "player-label1";
-    p1Label.textContent = username;
+    p1Label.textContent = user.username;
     p1Label.disabled = true;
     p1Card.appendChild(p1Label);
 
@@ -174,6 +182,15 @@ export function createGameView(username: string, config: GameConfig): void {
     gameDiv.appendChild(gameArea);
     gameDiv.appendChild(rollBtn);
     gameDiv.appendChild(msg1);
+
+    const backBtn = document.createElement("button");
+    backBtn.textContent = "Tillbaka till menyn";
+    backBtn.id = "back-to-menu-btn";
+    backBtn.addEventListener("click", function() {
+        gameDiv.remove();
+        showMenu();
+    });
+    gameDiv.appendChild(backBtn);
 
     const footer = document.querySelector('footer');
     if (footer) {
@@ -201,9 +218,16 @@ export function createGameView(username: string, config: GameConfig): void {
         p2Score.textContent = String(players[1].score);
         msg1.textContent = result.description;
 
+        // Apply style based on result type
+        msg1.className = `game-msg result-${result.type}`;
+
         if (players[currentPlayerIndex].score >= config.targetScore) {
-            msg1.textContent = `${players[currentPlayerIndex].name} vinner! 🎉`;
+            const winner = players[currentPlayerIndex];
+            msg1.textContent = `${winner.name} vinner! 🎉`;
             rollBtn.disabled = true;
+            if (currentPlayerIndex === 0) {
+                saveScore(user.id, winner.name, winner.score, config.label);
+            }
             return;
         }
 
