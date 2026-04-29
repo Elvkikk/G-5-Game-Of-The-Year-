@@ -44,7 +44,7 @@ export function showScoreboard(): void {
 
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
-  ['#', 'Spelare', 'Poäng', 'Läge', 'Datum'].forEach(function (label) {
+  ['#', 'ID', 'Spelare', 'Högsta', 'Total', 'Senaste'].forEach(function (label) {
     const th = document.createElement('th');
     th.textContent = label;
     headerRow.appendChild(th);
@@ -86,6 +86,14 @@ function hideScoreboard(): void {
   }
 }
 
+interface PlayerSummary {
+  id:         string;
+  username:   string;
+  highScore:  number;
+  totalScore: number;
+  lastDate:   string;
+}
+
 function loadScores(): void {
   const tbody = document.getElementById('scoreboard-tbody');
   const empty = document.getElementById('scoreboard-empty');
@@ -96,24 +104,41 @@ function loadScores(): void {
   }
 
   fetch(USERS_URL)
-    .then(function (res) { return res.json() as Promise<Array<{ id: string; username: string; scores?: Array<{ score: number; mode: string; date: string }> }>>; })
+    .then(function (res) { return res.json() as Promise<Array<{ id: string; username: string; highScore?: number; totalScore?: number; scores?: Array<{ score: number; mode: string; date: string }> }>>; })
     .then(function (users) {
-      const entries: ScoreEntry[] = [];
-      users.forEach(function (user) {
-        (user.scores ?? []).forEach(function (s) {
-          entries.push({ userId: user.id, username: user.username, score: s.score, mode: s.mode, date: s.date });
+      const summaries: PlayerSummary[] = users
+        .filter(u => (u.totalScore ?? 0) > 0 || (u.scores && u.scores.length > 0))
+        .map(function (user) {
+          const lastScore = user.scores && user.scores.length > 0 ? user.scores[user.scores.length - 1] : null;
+          return {
+            id:         user.id,
+            username:   user.username,
+            highScore:  user.highScore ?? 0,
+            totalScore: user.totalScore ?? 0,
+            lastDate:   lastScore ? lastScore.date : '-'
+          };
         });
-      });
-      const sorted = entries.sort(function (a, b) { return b.score - a.score; });
+      const sorted = summaries.sort(function (a, b) { return b.totalScore - a.totalScore; });
       renderRows(sorted);
     })
     .catch(function () {
       const local = loadLocalScores();
-      const sorted = local.sort(function (a, b) { return b.score - a.score; });
+      const userMap: Record<string, PlayerSummary> = {};
+      
+      local.forEach(entry => {
+        if (!userMap[entry.username]) {
+          userMap[entry.username] = { id: entry.userId, username: entry.username, highScore: 0, totalScore: 0, lastDate: entry.date };
+        }
+        userMap[entry.username].highScore = Math.max(userMap[entry.username].highScore, entry.score);
+        userMap[entry.username].totalScore += entry.score;
+        userMap[entry.username].lastDate = entry.date;
+      });
+      
+      const sorted = Object.values(userMap).sort((a, b) => b.totalScore - a.totalScore);
       renderRows(sorted);
     });
 
-  function renderRows(entries: ScoreEntry[]): void {
+  function renderRows(entries: PlayerSummary[]): void {
     if (!tbody || !empty) return;
     if (entries.length === 0) {
       empty.style.display = 'block';
@@ -125,7 +150,15 @@ function loadScores(): void {
       if (index === 0) tr.classList.add('rank-gold');
       else if (index === 1) tr.classList.add('rank-silver');
       else if (index === 2) tr.classList.add('rank-bronze');
-      [String(index + 1), entry.username, String(entry.score), entry.mode, entry.date].forEach(function (text) {
+      
+      [
+        String(index + 1), 
+        entry.id,
+        entry.username, 
+        String(entry.highScore), 
+        String(entry.totalScore), 
+        entry.lastDate
+      ].forEach(function (text) {
         const td = document.createElement('td');
         td.textContent = text;
         tr.appendChild(td);
@@ -136,25 +169,31 @@ function loadScores(): void {
 }
 
 export function saveScore(userId: string, username: string, score: number, mode: string): void {
-  const date = new Date().toLocaleDateString('sv-SE');
-  const entry: ScoreEntry = { userId, username: username.trim(), score, mode, date };
+  const timestamp = new Date().toLocaleString('sv-SE');
+  const entry: ScoreEntry = { userId, username: username.trim(), score, mode, date: timestamp };
 
   if (userId.startsWith('local_')) {
     saveLocalScore(entry);
     return;
   }
 
-  fetch(`${USERS_URL}/${userId}`)
-    .then(function (res) { return res.json() as Promise<{ highScore?: number; scores?: Array<{ score: number; mode: string; date: string }> }>; })
+  fetch(USERS_URL + '/' + userId)
+    .then(function (res) { return res.json() as Promise<{ highScore?: number; totalScore?: number; scores?: Array<{ score: number; mode: string; date: string }> }>; })
     .then(function (user) {
       const newHighScore = Math.max(user.highScore ?? 0, score);
       const userScores = user.scores ?? [];
-      userScores.push({ score, mode, date });
+      // This is the fix: ensure 'date' is included in the object pushed to the array
+      userScores.push({ score, mode, date: timestamp }); 
+      const newTotalScore = (user.totalScore ?? 0) + score;
 
-      return fetch(`${USERS_URL}/${userId}`, {
+      return fetch(USERS_URL + '/' + userId, {
         method:  'PATCH',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ highScore: newHighScore, scores: userScores }),
+        body:    JSON.stringify({ 
+          highScore: newHighScore, 
+          totalScore: newTotalScore, 
+          scores: userScores 
+        }),
       });
     })
     .catch(function () {
