@@ -44,7 +44,7 @@ export function showScoreboard(): void {
 
   const thead = document.createElement('thead');
   const headerRow = document.createElement('tr');
-  ['#', 'ID', 'Spelare', 'Högsta', 'Total', 'Senaste'].forEach(function (label) {
+  ['#', 'Spelare', 'Högsta', 'Total', 'Senaste'].forEach(function (label) {
     const th = document.createElement('th');
     th.textContent = label;
     headerRow.appendChild(th);
@@ -153,7 +153,6 @@ function loadScores(): void {
       
       [
         String(index + 1), 
-        entry.id,
         entry.username, 
         String(entry.highScore), 
         String(entry.totalScore), 
