@@ -40,9 +40,9 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
     });
 
     const doubleBtn = document.createElement("button");
-    doubleBtn.textContent = "Hard";
+    doubleBtn.textContent = "Hard 50";
     doubleBtn.addEventListener("click", function() {
-        selectedMode = "hard 50";      // was "double"
+        selectedMode = "hard";      // was "double"
         updateUI();
     });
 
