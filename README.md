@@ -31,6 +31,10 @@ npm i -g concurrently
 npm i -D concurrently
 ```
 Komma igång med både server och hemsidan 
+```
+npm run dev
+```
+Vite är våran bundler 
 
 ```
 npm install vite@latest
