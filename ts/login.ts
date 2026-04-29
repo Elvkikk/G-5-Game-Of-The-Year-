@@ -84,9 +84,11 @@ async function saveUsernameToDb(username: string): Promise<void> {
     }
 
     const entry = {
+      id: `u_${Math.random().toString(36).substring(2, 11)}`, 
       username: trimmed,
       loggedInAt,
       highScore: 0,
+      totalScore: 0,
       scores: [],
     };
 
