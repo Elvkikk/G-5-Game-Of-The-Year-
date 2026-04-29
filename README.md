@@ -1,6 +1,4 @@
-
-[
-](https://img.freepik.com/free-photo/view-3d-dice_23-2151045364.jpg)
+https://www.freepik.com/free-photos-vectors/dice-wallpaper
 
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner: npm Nodejs från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
 
