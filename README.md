@@ -1,7 +1,5 @@
 <img width="3840" height="2400" alt="image" src="https://github.com/user-attachments/assets/87e8a811-c96b-417e-8590-22b2a9bf5ec3" />
 
-4 directories, 29 files
-
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner `Nodejs` från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
 
 ```
