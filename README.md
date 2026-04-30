@@ -1,5 +1,6 @@
 <img width="3840" height="2400" alt="image" src="https://github.com/user-attachments/assets/87e8a811-c96b-417e-8590-22b2a9bf5ec3" />
 
+<<<<<<< HEAD
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner `Nodejs` från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
 
 ```
@@ -8,6 +9,17 @@ npm install git
 För mer information och vägledning besök gärna git officiella hemsidan och läs på referens
 
 ```
+=======
+
+INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner `Nodejs` från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
+
+```
+npm install git
+```
+För mer information och vägledning besök gärna git officiella hemsidan och läs på referens
+
+```
+>>>>>>> group5
 https://git-scm.com/
 ```
 
