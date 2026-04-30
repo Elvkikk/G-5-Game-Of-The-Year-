@@ -176,6 +176,7 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
 
     const msg1 = document.createElement("p");
     msg1.className = "game-msg";
+    msg1.textContent = `${players[currentPlayerIndex].name} börjar!`;
 
     gameArea.appendChild(p1Card);
     gameArea.appendChild(diceContainer);
@@ -183,6 +184,13 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
     gameDiv.appendChild(gameArea);
     gameDiv.appendChild(rollBtn);
     gameDiv.appendChild(msg1);
+
+    const updateActivePlayerHighlight = function() {
+        p1Card.classList.toggle("active-player", currentPlayerIndex === 0);
+        p2Card.classList.toggle("active-player", currentPlayerIndex === 1);
+    };
+
+    updateActivePlayerHighlight();
 
     const backBtn = document.createElement("button");
     backBtn.textContent = "Tillbaka till menyn";
@@ -234,5 +242,6 @@ export function createGameView(user: LoggedInUser, config: GameConfig): void {
         }
 
         currentPlayerIndex = currentPlayerIndex === 0 ? 1 : 0;
+        updateActivePlayerHighlight();
     });
 }
