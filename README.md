@@ -1,39 +1,5 @@
 <img width="3840" height="2400" alt="image" src="https://github.com/user-attachments/assets/87e8a811-c96b-417e-8590-22b2a9bf5ec3" />
 
-.
-├── .DS_Store
-├── .gitignore
-├── README.md
-├── db.json
-├── img
-│   ├── .DS_Store
-│   ├── 1xjQkp3.jpg
-│   ├── Numbers-4K-Wallpaper-41936.jpg
-│   ├── dice-5.svg
-│   ├── dice-svgrepo-com.svg
-│   ├── game-dice-wallpaper-preview.jpg
-│   ├── geometric-dice-seamless-pattern-background-wrapping-wallpaper-design_926199-857951.avif
-│   ├── macro-red-green-cubes-wallpaper-preview (1).jpg
-│   └── wp12230840.jpg
-├── index.html
-├── package-lock.json
-├── package.json
-├── scss
-│   ├── game-modes.scss
-│   ├── game-preview.scss
-│   ├── game-score.scss
-│   └── login.scss
-├── ts
-│   ├── declarations.d.ts
-│   ├── game-modes.ts
-│   ├── game-preview.ts
-│   ├── game-score.ts
-│   ├── login.ts
-│   ├── main.ts
-│   └── scoreboard.ts
-├── tsconfig.json
-└── vite.config.ts
-
 4 directories, 29 files
 
 INSTRUKTIONER FÖR ATT KOMMA IGÅNG MED PROJEKTET: Du behöver ladda ner `Nodejs` från den officiell hemsidan https://nodejs.org/en  Du behöver git för att kunna klona ner denna repo i din dator
