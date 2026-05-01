@@ -161,6 +161,11 @@
       "scores": []
     },
     {
+<<<<<<< HEAD
+      "id": "8ToHOc60l0I",
+      "username": "marcus1234",
+      "loggedInAt": "28/04/2026, 23:49:43"
+=======
       "id": "DNDGH67FHEU",
       "username": "sandra",
       "loggedInAt": "4/29/2026, 8:32:25 AM",
@@ -300,6 +305,7 @@
       ]
     },
     {
+<<<<<<< HEAD
       "id": "uwTbc5EIdA0",
       "username": "Lion",
       "loggedInAt": "29/04/2026, 11:20:53",
@@ -317,6 +323,63 @@
           "date": "2026-04-29 11:21:04"
         }
       ]
+=======
+      "id": "s2BYOiIqpGA",
+      "userId": "R-S5XA2Hfe0",
+      "username": "elvkikk",
+      "score": 33,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "kC604YAt3VE",
+      "userId": "9bfd991a-1f73-4d06-af2b-4185f1047a46",
+      "username": "erik",
+      "score": 32,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "G6nQojeMrAw",
+      "userId": "sOwibR1zUUw",
+      "username": "maria",
+      "score": 38,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "uhlaK5qaDUw",
+      "userId": "DNDGH67FHEU",
+      "username": "sandra",
+      "score": 31,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "id": "btB72czAsGc",
+      "userId": "DKpt2ugEMPU",
+      "username": "joseph",
+      "score": 30,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28"
+    },
+    {
+      "userId": "pvgaZn5RFZU",
+      "username": "lovisa",
+      "score": 36,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28",
+      "id": "po7GNZLqO84"
+    },
+    {
+      "userId": "7bA6RrjRMzk",
+      "username": "terminal",
+      "score": 32,
+      "mode": "standard — mål 30",
+      "date": "2026-04-28",
+      "id": "DJz3Fdfo-oc"
+>>>>>>> 87861182ee4f935efbef1e4be7689eb40e71d4d8
+>>>>>>> 8cda6d792f4439b5ab3be52a434c4dd1889eed6d
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
