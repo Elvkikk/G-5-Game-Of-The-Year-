@@ -96,3 +96,84 @@
 		grid-template-columns: 1fr;
 	}
 }
+
+#regler-btn,
+#scoreboard-btn {
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #f4f7fb;
+    background: rgba(255, 255, 255, 0.08);
+    transition: transform 0.18s ease, background 0.18s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.15);
+    }
+}
+
+// ── Rules overlay ─────────────────────────────
+#regler-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+
+#regler-panel {
+    position: relative;
+    background: linear-gradient(145deg, rgba(14, 28, 50, 0.97), rgba(8, 52, 78, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 36px 40px;
+    max-width: 480px;
+    width: 90%;
+    color: #f4f7fb;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+
+    h2 {
+        margin: 0 0 20px;
+        font-size: 1.6rem;
+        letter-spacing: 0.04em;
+    }
+
+    ul {
+        padding-left: 20px;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+
+        li {
+            font-size: 1rem;
+            line-height: 1.5;
+            color: rgba(244, 247, 251, 0.88);
+        }
+    }
+}
+
+#regler-close {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    color: #f4f7fb;
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+
+    &:hover {
+        opacity: 1;
+    }
+}

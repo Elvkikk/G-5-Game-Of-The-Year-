@@ -68,6 +68,60 @@ export function createMenu(user: LoggedInUser, onStart: { (config: GameConfig): 
 
     menuElement.appendChild(playBtn);
 
+    const reglerBtn = document.createElement('button');
+reglerBtn.textContent = 'Regler';
+reglerBtn.id = 'regler-btn';
+reglerBtn.addEventListener('click', function() {
+    reglerOverlay.style.display = 'flex';
+});
+menuElement.appendChild(reglerBtn);
+
+// Regler overlay
+const reglerOverlay = document.createElement('div');
+reglerOverlay.id = 'regler-overlay';
+
+const reglerPanel = document.createElement('div');
+reglerPanel.id = 'regler-panel';
+
+const reglerTitle = document.createElement('h2');
+reglerTitle.textContent = 'Regler';
+
+const reglerClose = document.createElement('button');
+reglerClose.id = 'regler-close';
+reglerClose.textContent = '✕';
+reglerClose.addEventListener('click', function() {
+    reglerOverlay.style.display = 'none';
+});
+
+const reglerText = document.createElement('ul');
+
+const rules = [
+    'Två spelare turas om att rulla två tärningar.',
+    'Inga par: summan läggs till din poäng.',
+    'Par: summan dras från din poäng.',
+    'Tre par i rad: din poäng nollställs!',
+    'Först till målet vinner!',
+    'hard mode är tärningarna speciella där sidorna är  1, 3, 6, -1, -3, -6'
+];
+
+rules.forEach(function(rule) {
+    const li = document.createElement('li');
+    li.textContent = rule;
+    reglerText.appendChild(li);
+});
+
+reglerPanel.appendChild(reglerClose);
+reglerPanel.appendChild(reglerTitle);
+reglerPanel.appendChild(reglerText);
+reglerOverlay.appendChild(reglerPanel);
+document.body.appendChild(reglerOverlay);
+
+reglerOverlay.addEventListener('click', function(e) {
+    if (e.target === reglerOverlay) {
+        reglerOverlay.style.display = 'none';
+    }
+});
+
     // Scoreboard-knapp
     const scoreboardBtn = document.createElement('button');
     scoreboardBtn.textContent = 'Topplista';
